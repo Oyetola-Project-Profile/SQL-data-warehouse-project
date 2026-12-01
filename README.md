@@ -28,8 +28,23 @@ Develop a modern data warehouse using SQL Server to consolidate sales data for a
 ### Project Requirements
 
 ---
-### 
-![Alt text](docs/data architecture.png)
+### Data Architecture
+![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20architecture.png?raw=true)
+
+
+---
+### Data Integration
+![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20integration.png?raw=true)
+
+
+---
+### Data Layers
+![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20layers.png?raw=true)
+
+
+---
+### Data Linage
+![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20linage.png?raw=true)
 
 ---
 #### Specifications
