@@ -65,5 +65,5 @@ Production in progress.
 ---
 <details>
 <summary>Click to expand</summary>
-Project in progress... Now on documentation.
+Project in progress... Compiling ReadMe.
 </details>
