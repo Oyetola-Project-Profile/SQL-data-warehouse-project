@@ -27,7 +27,9 @@ Develop a modern data warehouse using SQL Server to consolidate sales data for a
 ---
 ### Project Requirements
 
-
+---
+### 
+![Alt text](docs/data architecture.png)
 
 ---
 #### Specifications
