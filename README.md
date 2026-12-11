@@ -5,8 +5,8 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 - [Objective](#objective)
 - [Specifications](#Specifications)
 - [Tools & Technologies](#tools--technologies)
-- [Dataset Explained](#dataset-explained)
 - [Project Requirements](#Project-Requirements)
+- [Dataset Explained](#dataset-explained)
 - [Youtube Videos](#youtube-videos)
 
 ---
@@ -32,13 +32,16 @@ Develop a modern data warehouse using SQL Server to consolidate sales data for a
 - Notion
 - GitHub
 
+
+---
+### Project Requirements
+
 ---
 ### Dataset Explained
 The dataset is downloaded from two sources, an ERP and a CRM application. These are saved in two different folders, and each is comprised of several .CSV files. A **pull extraction method** was used in getting the data, and a **file parsing technique** was used by SQL Server to read them.
 
 
----
-### Project Requirements
+
 
 ---
 ### Data Architecture
