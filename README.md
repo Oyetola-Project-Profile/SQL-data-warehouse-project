@@ -3,7 +3,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 
 ## Table of Contents
 - [Objective](#objective)
-- [Specification](#Specification)
+- [Specifications](#Specifications)
 - [Tools & Technologies](#tools--technologies)
 - [Dataset Explained](#dataset-explained)
 - [Project Requirements](#Project-Requirements)
@@ -13,14 +13,15 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 ### Objective
 Develop a modern data warehouse using SQL Server to consolidate sales data for analytical reporting and decision-making.  
 
-
 ---
-### Specification
-- Data Source: Import data from two source systems (ERP and CRM) provided as CSV files.
-- Data Quality: Cleanse and resolve data quality issues prior to analysis.
-- Integration: Combine both sources into a single, user-friendly and data modeling designed for analytical queries.
-- Scope: Focus on the lates dataset only, historization of data is not required.
-- Documentation: Provide clear documentation of the data model to support both business stakeholder and analytics teams
+#### Specifications
+- **Data Sources**: Import data from two source systems (ERP and CRM) provided as CSV files.
+- **Data Quality**: Cleanse and resolve data quality issues prior to analysis.
+- **Integration**: Combine both sources into a single, user-friendly data model designed for analytical queries.
+- **Scope**: Focus on the latest dataset only; historization of data is not required. Meaning no need to implement Slowly Changing Dimension (scd).
+- **Documentation**: Provide clear documentation of the data model to support both business stakeholders and analytics teams. 
+
+
 
 ---
 ### Tools & Technologies
@@ -56,13 +57,7 @@ Develop a modern data warehouse using SQL Server to consolidate sales data for a
 ### Data Linage
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20linage.png?raw=true)
 
----
-#### Specifications
-- **Data Sources**: Import data from two source systems (ERP and CRM) provided as CSV files.
-- **Data Quality**: Cleanse and resolve data quality issues prior to analysis.
-- **Integration**: Combine both sources into a single, user-friendly data model designed for analytical queries.
-- **Scope**: Focus on the latest dataset only; historization of data is not required. Meaning no need to implement Slowly Changing Dimension (scd).
-- **Documentation**: Provide clear documentation of the data model to support both business stakeholders and analytics teams. 
+
 
 ---
 ### Youtube Videos
