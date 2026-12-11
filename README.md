@@ -3,6 +3,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 
 ## Table of Contents
 - [Objective](#objective)
+- [Specification](#Specification)
 - [Tools & Technologies](#tools--technologies)
 - [Dataset Explained](#dataset-explained)
 - [Project Requirements](#Project-Requirements)
@@ -11,6 +12,15 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 ---
 ### Objective
 Develop a modern data warehouse using SQL Server to consolidate sales data for analytical reporting and decision-making.  
+
+
+---
+### Specification
+- Data Source: Import data from two source systems (ERP and CRM) provided as CSV files.
+- Data Quality: Cleanse and resolve data quality issues prior to analysis.
+- Integration: Combine both sources into a single, user-friendly and data modeling designed for analytical queries.
+- Scope: Focus on the lates dataset only, historization of data is not required.
+- Documentation: Provide clear documentation of the data model to support both business stakeholder and analytics teams
 
 ---
 ### Tools & Technologies
