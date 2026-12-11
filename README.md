@@ -34,6 +34,8 @@ Develop a modern data warehouse using SQL Server to consolidate sales data for a
 
 ---
 ### Dataset Explained
+The dataset is downloaded from two sources, an ERP and a CRM application. These are saved in two different folders, and each is comprised of several .CSV files. A **pull extraction method** was used in getting the data, and a **file parsing technique** was used by SQL Server to read them.
+
 
 ---
 ### Project Requirements
