@@ -29,12 +29,11 @@ Here, we spell out how it should work and what the expected results should look 
 
 ---
 ### Tools & Technologies
-- SQL Server
-- SSMS
-- CSV
-- Draw.io
-- Notion
-- GitHub
+- **`SQL Server & SSMS`**
+- **`CSV`**
+- **`Draw.io`**
+- **`Notion`**
+- **`GitHub`**
 
 
 ---
