@@ -46,7 +46,9 @@ Here, we spell out how it should work and what the expected results should look 
 The dataset is downloaded from two sources, an **ERP** and a **CRM** application. These are saved in two different folders, and each is comprised of several .CSV files. A **pull extraction method** was used in getting the data, and a **file parsing technique** was used by SQL Server to read them.
 
 
-
+---
+### Data Layers
+![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20layers.png?raw=true)
 
 ---
 ### Data Architecture
@@ -56,11 +58,6 @@ The dataset is downloaded from two sources, an **ERP** and a **CRM** application
 ---
 ### Data Integration
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20integration.png?raw=true)
-
-
----
-### Data Layers
-![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20layers.png?raw=true)
 
 
 ---
