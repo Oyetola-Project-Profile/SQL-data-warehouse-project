@@ -16,7 +16,7 @@ Develop a modern data warehouse using SQL Server to consolidate sales data for a
 ---
 ### Specifications
 
-Here, we spell out what needs to be built, how it should work, and what the expected results should look like. We want to ensure that the goal (or problem) is achieved (or solved) by the outcome produced. 
+Here, we spell out what needs to be built, how it should work, and what the expected results should look like. We want to ensure that the goal (or problem) is achieved (or solved) by the outcome produced. The key here is to, bridge the gap between business requirements and technical implementation.
 
 - **Data Sources**: Import data from two source systems (ERP and CRM) provided as CSV files.
 - **Data Quality**: Cleanse and resolve data quality issues prior to analysis.
