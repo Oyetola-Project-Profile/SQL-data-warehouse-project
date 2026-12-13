@@ -39,6 +39,9 @@ Here, we spell out how it should work and what the expected results should look 
 
 ---
 ### Project Implementation
+
+Notion has been used to organise and manage the project into Phases and Tasks. There are six (6) Phases and several tasks under each phase. A list of the phases can be seen in the display below.
+
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/161574d46099181e0113ceb33d6afbefe516431c/docs/Notion%20Project%20Requirement.png)
 
 ---
