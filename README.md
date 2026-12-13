@@ -11,12 +11,13 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 
 ---
 ### Project Requirement
-Develop a modern data warehouse using SQL Server to consolidate sales data for analytical reporting and decision-making.  
+What does the business need?
+To develop a modern data warehouse using SQL Server to consolidate sales data for analytical reporting and decision-making.  
 
 ---
 ### Specifications
 
-Here, we spell out what needs to be built, how it should work, and what the expected results should look like. We want to ensure that the goal (or problem) is achieved (or solved) by the outcome produced. The key here is to, bridge the gap between business requirements and technical implementation.
+Here, we spell out how it should work and what the expected results should look like. We want to ensure that the goal (or problem) is achieved (or solved) by the outcome produced. The key here is to bridge the gap between business requirements and technical implementation.
 
 - **Data Sources**: Import data from two source systems (ERP and CRM) provided as CSV files.
 - **Data Quality**: Cleanse and resolve data quality issues prior to analysis.
