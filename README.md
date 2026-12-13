@@ -38,6 +38,7 @@ Here, we spell out what needs to be built, how it should work, and what the expe
 
 ---
 ### Project Requirements
+![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/161574d46099181e0113ceb33d6afbefe516431c/docs/Notion%20Project%20Requirement.png)
 
 ---
 ### Dataset Explained
