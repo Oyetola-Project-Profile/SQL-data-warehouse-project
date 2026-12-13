@@ -15,10 +15,13 @@ Develop a modern data warehouse using SQL Server to consolidate sales data for a
 
 ---
 ### Specifications
+
+Here, we spell out what needs to be built, how it should work, and what the expected results should look like. We want to ensure that the goal (or problem) is achieved (or solved) by the outcome produced. 
+
 - **Data Sources**: Import data from two source systems (ERP and CRM) provided as CSV files.
 - **Data Quality**: Cleanse and resolve data quality issues prior to analysis.
 - **Integration**: Combine both sources into a single, user-friendly data model designed for analytical queries.
-- **Scope**: Focus on the latest dataset only; historization of data is not required. Meaning no need to implement Slowly Changing Dimension (scd).
+- **Scope**: Focus on the latest dataset only; historization of data is not required. Meaning, no need to implement a Slowly Changing Dimension (SCD).
 - **Documentation**: Provide clear documentation of the data model to support both business stakeholders and analytics teams. 
 
 
