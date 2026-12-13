@@ -51,7 +51,11 @@ The dataset is downloaded from two sources, an **ERP** and a **CRM** application
 
 ---
 ### Data Layers
+
+In this project, the **Medallion Architecture** was selected among other data warehouse approaches. In this section the specifications for each layer, that is,  Bronze, Silver and Gold, are spelt out as seen in the display below.
+
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20layers.png?raw=true)
+
 
 ---
 ### Data Architecture
