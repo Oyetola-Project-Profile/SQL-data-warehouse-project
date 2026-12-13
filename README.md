@@ -5,7 +5,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 - [Objective](#objective)
 - [Specifications](#Specifications)
 - [Tools & Technologies](#tools--technologies)
-- [Project Requirements](#Project-Requirements)
+- [Project Implementation](#Project-Implementation)
 - [Dataset Explained](#dataset-explained)
 - [Youtube Videos](#youtube-videos)
 
@@ -37,7 +37,7 @@ Here, we spell out what needs to be built, how it should work, and what the expe
 
 
 ---
-### Project Requirements
+### Project Implementation
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/161574d46099181e0113ceb33d6afbefe516431c/docs/Notion%20Project%20Requirement.png)
 
 ---
