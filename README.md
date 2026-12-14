@@ -29,11 +29,11 @@ Here, we spell out how it should work and what the expected results should look 
 
 ---
 ### Tools & Technologies
-- **`SQL Server & SSMS`**
-- **`CSV`**
-- **`Draw.io`**
-- **`Notion`**
-- **`GitHub`**
+- **`SQL Server & SSMS`**: This is the main engine and UI for the project implementation.
+- **`CSV`**: This is the file format of data from the source system.
+- **`Draw.io`**: This is the tool for sketching the data architecture and data model
+- **`Notion`**: Managing the project phases was done using this tool.
+- **`GitHub`**: Documentation and sharing the project were achieved via this tool.
 
 
 ---
