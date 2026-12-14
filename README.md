@@ -76,7 +76,7 @@ A list of all the phases can be seen in the display below.
 
 
 ---
-## Naming convention
+### Naming convention
 
 ---
 ### Dataset Explained
