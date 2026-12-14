@@ -6,7 +6,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 - [Specifications](#Specifications)
 - [Tools & Technologies](#tools--technologies)
 - [Project Implementation](#Project-Implementation)
-- [Design Architecture](#Design-Architecture)
+- [Design Data Architecture](#Design-Data-Architecture)
 - [Dataset Explained](#dataset-explained)
 - [Youtube Videos](#youtube-videos)
 
@@ -53,7 +53,7 @@ A list of all the phases can be seen in the display below.
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/161574d46099181e0113ceb33d6afbefe516431c/docs/Notion%20Project%20Requirement.png)
 
 ---
-### Design Architecture
+### Design Data Architecture
 
 ### The Concepts of Data Architecture
 
