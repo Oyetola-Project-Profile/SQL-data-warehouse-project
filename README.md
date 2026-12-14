@@ -2,13 +2,13 @@
 Welcome to this SQL data warehouse repository. This project demonstrates the building of a comprehensive modern data warehousing solution with SQL Server, using the Extract, Transform and Load process and data modeling. This portfolio project highlights industry best practices in data engineering. 
 
 ## Table of Contents
-- [Project Requirement](#Project--Requirement)
+- [Project Requirement](#Project-Requirement)
 - [Specifications](#Specifications)
-- [Tools & Technologies](#tools--technologies)
-- [Project Implementation](#Project--Implementation)
-- [Design Architecture](#Design--Architecture)
+- [Tools & Technologies](#tools-technologies)
+- [Project Implementation](#Project-Implementation)
+- [Design Architecture](#Design-Architecture)
 - [Dataset Explained](#dataset-explained)
-- [Youtube Videos](#youtube--videos)
+- [Youtube Videos](#youtube-videos)
 
 ---
 ### Project Requirement
