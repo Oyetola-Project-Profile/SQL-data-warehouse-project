@@ -5,10 +5,10 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 - [Project Requirement](#Project--Requirement)
 - [Specifications](#Specifications)
 - [Tools & Technologies](#tools--technologies)
-- [Project Implementation](#Project-Implementation)
+- [Project Implementation](#Project--Implementation)
 - [Design Architecture](#Design--Architecture)
 - [Dataset Explained](#dataset-explained)
-- [Youtube Videos](#youtube-videos)
+- [Youtube Videos](#youtube--videos)
 
 ---
 ### Project Requirement
