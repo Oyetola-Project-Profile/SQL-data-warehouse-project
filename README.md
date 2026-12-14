@@ -51,10 +51,11 @@ A list of all the phases can be seen in the display below.
 
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/161574d46099181e0113ceb33d6afbefe516431c/docs/Notion%20Project%20Requirement.png)
 
----
-### Dataset Explained
-The dataset is downloaded from two sources, an **ERP** and a **CRM** application. These are saved in two different folders, and each is comprised of several .CSV files. A **pull extraction method** was used in getting the data, and a **file parsing technique** was used by SQL Server to read them.
 
+---
+### The Concepts of Data Architecture
+
+![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/Concept%20of%20Data%20Architecture.gif)
 
 ---
 ### Data Layers
@@ -65,9 +66,13 @@ In this project, the **Medallion Architecture** was selected among other data wa
 
 
 ---
-### Data Architecture
+### Project High Level Data Architecture
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20architecture.png?raw=true)
 
+
+---
+### Dataset Explained
+The dataset is downloaded from two sources, an **ERP** and a **CRM** application. These are saved in two different folders, and each is comprised of several .CSV files. A **pull extraction method** was used in getting the data, and a **file parsing technique** was used by SQL Server to read them.
 
 ---
 ### Data Integration
