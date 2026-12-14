@@ -57,7 +57,7 @@ A list of all the phases can be seen in the display below.
 
 ### The Concepts of Data Architecture
 
-A mind map depicting the types of data architecture can be seen below. For this project we are building a data warehouse using the Medallion Architecture.
+A mind map depicting the types of data architecture can be seen below. For this project we are building a **data warehouse** using the **Medallion Architecture**.
 
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/Concept%20of%20Data%20Architecture2.gif)
 
