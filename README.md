@@ -8,7 +8,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 - [Project Implementation](#Project-Implementation)
 - [Design Data Architecture](#Design-Data-Architecture)
 - [Dataset Explained](#dataset-explained)
-- [Youtube Videos](#youtube-videos)
+- [Youube Videos](#youtube-videos)
 
 ---
 ### Project Requirement
@@ -38,21 +38,6 @@ Here, we spell out how it should work and what the expected results should look 
 
 
 ---
-### Project Implementation
-
-Notion has been used to organise and manage the project into Phases and Tasks. There are six (6) Phases and several tasks under each phase. 
-For example, under the **"Build Bronze Layer"** phase, the following are the tasks:
-  - a. Analysing: Source systems
-  - b. Coding: Data ingestion
-  - c. Validating: Data completeness and schema checks
-  - d. Documents: Draw data flow in Draw.io
-  - e. Commit code to Git Repo
-
-A list of all the phases can be seen in the display below.
-
-![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/161574d46099181e0113ceb33d6afbefe516431c/docs/Notion%20Project%20Requirement.png)
-
----
 ### Design Data Architecture
 
 ### The Concepts of Data Architecture
@@ -75,6 +60,22 @@ In this project, the **Medallion Architecture** was selected among other data wa
 
 
 ---
+### Project Implementation
+
+Notion has been used to organise and manage the project into Phases and Tasks. There are six (6) Phases and several tasks under each phase. 
+For example, under the **"Build Bronze Layer"** phase, the following are the tasks:
+  - a. Analysing: Source systems
+  - b. Coding: Data ingestion
+  - c. Validating: Data completeness and schema checks
+  - d. Documents: Draw data flow in Draw.io
+  - e. Commit code to Git Repo
+
+A list of all the phases can be seen in the display below.
+
+![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/161574d46099181e0113ceb33d6afbefe516431c/docs/Notion%20Project%20Requirement.png)
+
+
+---
 ### Dataset Explained
 The dataset is downloaded from two sources, an **ERP** and a **CRM** application. These are saved in two different folders, and each is comprised of several .CSV files. A **pull extraction method** was used in getting the data, and a **file parsing technique** was used by SQL Server to read them.
 
@@ -84,13 +85,13 @@ The dataset is downloaded from two sources, an **ERP** and a **CRM** application
 
 
 ---
-### Data Linage
+### Data Lineage
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20linage.png?raw=true)
 
 
 
 ---
-### Youtube Videos
+### YouTube Videos
 <details>
 <summary>Click to expand</summary>
 Production in progress.
