@@ -76,7 +76,15 @@ A list of all the phases can be seen in the display below.
 
 
 ---
-### Naming convention
+### Objects Naming convention
+Several objects (such as tables, views and stored procedures) were created in this project, so it is important to be able to identify and classify objects properly.
+
+#### General Rules
+-   **Naming Convention**: The snake_case was used in this pr  oject. That is, all letters are in lower case, and words are separated by underscores (_)
+-   **Language**: All words are in the English language.
+-   **Avoid Reserved words**: No keyword in SQL Server is to be used as a name to prevent conflict within the system.
+
+
 
 ---
 ### Dataset Explained
