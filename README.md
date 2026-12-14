@@ -4,7 +4,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 ## Table of Contents
 - [Project Requirement](#Project-Requirement)
 - [Specifications](#Specifications)
-- [Tools & Technologies](#tools-&-technologies)
+- [Tools & Technologies](#tools--technologies)
 - [Project Implementation](#Project-Implementation)
 - [Design Architecture](#Design-Architecture)
 - [Dataset Explained](#dataset-explained)
