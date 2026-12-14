@@ -55,7 +55,9 @@ A list of all the phases can be seen in the display below.
 ---
 ### The Concepts of Data Architecture
 
-![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/Concept%20of%20Data%20Architecture.gif)
+A mind map depicting the types of data architecture can be seen below. For this project the 
+
+![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/Concept%20of%20Data%20Architecture2.gif)
 
 ---
 ### Data Layers
