@@ -6,7 +6,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 - [Specifications](#Specifications)
 - [Tools & Technologies](#tools--technologies)
 - [Design Data Architecture](#Design-Data-Architecture)
-- [Project Implementation](#pojectimplementation)
+- [Project Implementation](#project-implementation)
     - [Objects Naming Convention](#objects-naming-convention)
     - [Table Naming Convention](#table-naming-convention)
     - [Column Naming Convention](#column-naming-convention)
