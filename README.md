@@ -6,7 +6,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 - [Specifications](#Specifications)
 - [Tools & Technologies](#tools--technologies)
 - [Design Data Architecture](#Design-Data-Architecture)
-- [Poject Implementation](#pojectimplementation)
+- [Project Implementation](#pojectimplementation)
     - [Objects Naming Convention](#objects-naming-convention)
     - [Table Naming Convention](#table-naming-convention)
     - [Column Naming Convention](#column-naming-convention)
@@ -117,7 +117,7 @@ Several objects, such as schemas, tables, columns, views and stored procedures, 
    		- **`fact_sales:`** fact table for sales transactions
 
 ----
-### Column Naming Conventions
+### Column Naming Convention
 
 ##### Surrogate Keys
 - All primary keys in dimension tables must use the suffix _key.
