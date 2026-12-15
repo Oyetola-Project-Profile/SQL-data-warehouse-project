@@ -81,7 +81,7 @@ A list of all the phases can be seen in the display below.
 
 
 ---
-### Objects Naming convention
+### Objects Naming Convention
 Several objects, such as schemas, tables, columns, views and stored procedures, were created in this project. This document outlines the naming convention applied for proper identification and classification of these objects in the data warehouse.
 
 
