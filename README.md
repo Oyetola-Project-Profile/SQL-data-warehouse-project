@@ -81,7 +81,7 @@ Several objects, such as schemas, tables, columns, views and stored procedures, 
 
 
 #### General Rules
--   **Naming Convention**: The snake_case was used in this pr  oject. That is, all letters are in lower case, and words are separated by underscores (_)
+-   **Naming Convention**: The snake_case was used in this project. That is, all letters are in lower case, and words are separated by underscores (_)
 -   **Language**: All words are in the English language.
 -   **Avoid Reserved words**: No keyword in SQL Server is to be used as a name to prevent conflict within the system.
 
