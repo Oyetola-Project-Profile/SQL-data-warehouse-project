@@ -10,6 +10,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
     - [Objects Naming Convention](#objects-naming-convention)
     - [Table Naming Convention](#table-naming-convention)
     - [Column Naming Convention](#column-naming-convention)
+    - [Create Database and Schema](#create-database-and-schema)
 - [Dataset Explained](#dataset-explained)
 - [YouTube Videos](#youtube-videos)
 
@@ -141,6 +142,9 @@ Several objects, such as schemas, tables, columns, views and stored procedures, 
 		+ load_bronze(Stored procedure for loading into bronze layer)
 		+ load_silver(Stored procedure for loading into silver layer)
 
+
+
+#### Create Database and Schema
 
 
 
