@@ -146,7 +146,9 @@ Several objects, such as schemas, tables, columns, views and stored procedures, 
 
 #### Create Database and Schema
 
+The database and schema were created using the code from the link below.
 
+[init_database.sql](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/scripts/init_database.sql)
 
 ---
 ### Dataset Explained
