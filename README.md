@@ -91,7 +91,7 @@ Several objects, such as schemas, tables, columns, views and stored procedures, 
 -   **Avoid Reserved words**: No keyword in SQL Server is to be used as a name to prevent conflict within the system.
 
 ----
-### Table Naming Conventions
+### Table Naming Convention
 
 #### Bronze Rules
 - All names must start with the source system name, and table names must match their original names without renaming them.
