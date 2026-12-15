@@ -6,10 +6,10 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 - [Specifications](#Specifications)
 - [Tools & Technologies](#tools--technologies)
 - [Design Data Architecture](#Design-Data-Architecture)
-- [Implementation](#Implementation)
-    - [Project Initialization](#project-initialization)
-    - [Objects Naming Convention](#object-naming-convention)
+- [Poject Implementation](#pojectimplementation)
+    - [Objects Naming Convention](#objects-naming-convention)
     - [Table Naming Convention](#table-naming-convention)
+    - [Column Naming Convention](#column-naming-convention)
 - [Dataset Explained](#dataset-explained)
 - [YouTube Videos](#youtube-videos)
 
@@ -65,7 +65,7 @@ In this project, the **Medallion Architecture** was selected among other data wa
 
 
 ---
-### Implementation
+### Project Implementation
 
 Notion has been used to organise and manage the project into Phases and Tasks. There are six (6) Phases and several tasks under each phase. 
 For example, under the **"Build Bronze Layer"** phase, the following are the tasks:
