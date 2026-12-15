@@ -8,7 +8,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 - [Design Data Architecture](#Design-Data-Architecture)
 - [Implementation](#Implementation)
     - [Project Initialization](#project-initialization)
-    - [Object Naming Convention](#object-naming-convention)
+    - [Objects Naming Convention](#object-naming-convention)
     - [Table Naming Convention](#table-naming-convention)
 - [Dataset Explained](#dataset-explained)
 - [YouTube Videos](#youtube-videos)
