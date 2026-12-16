@@ -167,6 +167,27 @@ The database and schema were created using the code from the link below.
 
 #### Analyzing: Source System
 
+In a bid to analyze the source system, questions such as the following will be asked:
+
+**Business context & Ownership**
+Who owns the data?
+What business process does it support?
+System and data documentation.
+Data model and data catalog.
+
+**Architecture & Technology**
+How is it stored, i.e., what database (SQL Server, Oracle, etc)?
+What are the integration capabilities?
+
+**Extraction and Load**
+Incremental or Full load?
+What are the Data scope & historical needs?
+What is the expected size of the extracts?
+Are there any data volume restrictions or limitations?
+How to avoid impacting the source system's performance
+Authentication and authorization. Need for token, VPN, ip whitelisting, SSH Keys)
+
+
 #### Coding: Data Ingestion
 
 #### Validating: Data Completeness and Schema Checks
