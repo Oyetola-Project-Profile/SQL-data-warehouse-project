@@ -11,7 +11,10 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
     - [Table Naming Convention](#table-naming-convention)
     - [Column Naming Convention](#column-naming-convention)
     - [Create Database and Schema](#create-database-and-schema)
-- [Dataset Explained](#dataset-explained)
+- [Build Bronze Layer](#build-bronze-layer)
+	- [Dataset Explained](#dataset-explained)
+- [Build Silver Layer](#build-silver-layer)
+- [Build Gold Layer](#build-gold-layer)
 - [YouTube Videos](#youtube-videos)
 
 
