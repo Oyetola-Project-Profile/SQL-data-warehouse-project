@@ -88,7 +88,7 @@ A list of all the phases can be seen in the display below.
 
 
 ---
-### Objects Naming Convention
+#### Objects Naming Convention
 Several objects, such as schemas, tables, columns, views and stored procedures, were created in this project. This document outlines the naming convention applied for proper identification and classification of these objects in the data warehouse.
 
 
@@ -98,7 +98,7 @@ Several objects, such as schemas, tables, columns, views and stored procedures, 
 -   **Avoid Reserved words**: No keyword in SQL Server is to be used as a name to prevent conflict within the system.
 
 ----
-### Table Naming Convention
+#### Table Naming Convention
 
 #### Bronze Rules
 - All names must start with the source system name, and table names must match their original names without renaming them.
@@ -124,7 +124,7 @@ Several objects, such as schemas, tables, columns, views and stored procedures, 
    		- **`fact_sales:`** fact table for sales transactions
 
 ----
-### Column Naming Convention
+#### Column Naming Convention
 
 ##### Surrogate Keys
 - All primary keys in dimension tables must use the suffix _key.
