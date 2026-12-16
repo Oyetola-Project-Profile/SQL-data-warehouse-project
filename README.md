@@ -16,6 +16,9 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
     - [Column Naming Convention](#column-naming-convention)
     - [Create Database and Schema](#create-database-and-schema)
 - [Build Bronze Layer](#build-bronze-layer)
+  	- [Analyzing: Source System](#analyzing-source-system)
+  	- [Coding: Data Ingestion](#coding-data-ingestion)
+  	- [Validating: Data Completeness and Schema checks](#validating-data-completeness-and-schema-checks)
 	- [Dataset Explained](#dataset-explained)
 - [Build Silver Layer](#build-silver-layer)
 - [Build Gold Layer](#build-gold-layer)
@@ -161,6 +164,12 @@ The database and schema were created using the code from the link below.
 
 ---
 ### Build Bronze Layer
+
+#### Analyzing: Source System
+
+#### Coding: Data Ingestion
+
+#### Validating: Data Completeness and Schema Checks
 
 
 ---
