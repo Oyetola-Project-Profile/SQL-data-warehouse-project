@@ -154,12 +154,25 @@ The database and schema were created using the code from the link below.
 [init_database.sql](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/scripts/init_database.sql)
 
 ---
+### Build Bronze Layer
+
+
+---
 ### Dataset Explained
 The dataset is downloaded from two sources, an **ERP** and a **CRM** application. These are saved in two different folders, and each is comprised of several .CSV files. A **pull extraction method** was used in getting the data, and a **file parsing technique** was used by SQL Server to read them.
+
+
+---
+### Build Silver Layer
 
 ---
 ### Data Integration
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20integration.png?raw=true)
+
+
+
+---
+### Build Gold Layer
 
 
 ---
