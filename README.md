@@ -6,6 +6,9 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 - [Specifications](#Specifications)
 - [Tools & Technologies](#tools--technologies)
 - [Design Data Architecture](#Design-Data-Architecture)
+  	- [Choose Data Management Approach](choose-data-management-approach)
+  	- [Design Data Layer](design-data-layer)
+  	- [High Level Data Architecture](high-level-data-architecture)
 - [Project Initialization](#project-initialization)
     - [Objects Naming Convention](#objects-naming-convention)
     - [Table Naming Convention](#table-naming-convention)
@@ -49,14 +52,14 @@ Here, we spell out how it should work and what the expected results should look 
 ---
 ### Design Data Architecture
 
-### The Concepts of Data Architecture
+#### Choose Data Management Approach
 
 A mind map depicting the types of data architecture can be seen below. For this project we are building a **data warehouse** using the **Medallion Architecture**.
 
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/Concept%20of%20Data%20Architecture2.gif)
 
 ---
-### Data Layers
+#### Design Data Layer
 
 In this project, the **Medallion Architecture** was selected among other data warehouse approaches. In this section the specifications for each layer, that is,  Bronze, Silver and Gold, are spelt out as seen in the display below.
 
@@ -64,7 +67,7 @@ In this project, the **Medallion Architecture** was selected among other data wa
 
 
 ---
-### Project High Level Data Architecture
+#### High Level Data Architecture
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20architecture.png?raw=true)
 
 
