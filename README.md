@@ -10,6 +10,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
   	- [Design Data Layer](#design-data-layer)
   	- [High Level Data Architecture](#high-level-data-architecture)
 - [Project Initialization](#project-initialization)
+  	- [Create Project Task on Notion](#Create-Project-Task-on-Notion)
     - [Objects Naming Convention](#objects-naming-convention)
     - [Table Naming Convention](#table-naming-convention)
     - [Column Naming Convention](#column-naming-convention)
@@ -73,6 +74,8 @@ In this project, the **Medallion Architecture** was selected among other data wa
 
 ---
 ### Project Initialization
+
+#### Create Project Task on Notion
 
 Notion has been used to organise and manage the project into Phases and Tasks. There are six (6) Phases and several tasks under each phase. 
 For example, under the **"Build Bronze Layer"** phase, the following are the tasks:
