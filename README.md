@@ -21,7 +21,16 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
   	- [Validating: Data Completeness and Schema checks](#validating-data-completeness-and-schema-checks)
 	- [Dataset Explained](#dataset-explained)
 - [Build Silver Layer](#build-silver-layer)
+  	- [Analyzing: Explore and Understand Data](#analyzing-explore-and-understand-data)
+  	- [Document: Draw Data Integration](#document-draw-data-integration)
+  	- [Coding: Data Cleansing](#coding-data-cleansing)
+  	- [Validate: Data Correctness Check](#validate-data-correctness-check)
+  	- []()
 - [Build Gold Layer](#build-gold-layer)
+  	- [Analyzing: Explore Business Objects](#analyzing-explore-business-objects)
+  	- [Coding: Data Integration](#coding-data-integration)
+  	- [Validate: Data Integration Checks](#validate-data-integration-checks)
+  	- []()
 - [YouTube Videos](#youtube-videos)
 
 
@@ -192,15 +201,24 @@ The dataset is downloaded from two sources, an **ERP** and a **CRM** application
 ---
 ### Build Silver Layer
 
----
-### Data Integration
+#### Analyzing: Explore and Understand Data
+#### Document: Draw Data Integration
+
+<ins>Data Integration</ins>
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20integration.png?raw=true)
+
+#### Coding: Data Cleansing
+#### Validate: Data Correctness Check
+
 
 
 
 ---
 ### Build Gold Layer
 
+#### Analyzing: Explore Business Objects
+#### Coding: Data Integration
+#### Validate: Data Integration Checks
 
 ---
 ### Data Lineage
