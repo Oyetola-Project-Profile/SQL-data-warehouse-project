@@ -169,17 +169,17 @@ The database and schema were created using the script from the link below.
 
 In a bid to analyze the source system, questions such as the following will be asked:
 
-<ins>Business context & Ownership<ins>
+<u>Business context & Ownership</u><br>
 Who owns the data?
 What business process does it support?
 System and data documentation.
 Data model and data catalog.
 
-<ins>Architecture & Technology<ins>
+<u>Architecture & Technology</u><br>
 How is it stored, i.e., what database (SQL Server, Oracle, etc)?
 What are the integration capabilities?
 
-<ins>Extraction and Load<ins>
+<u>Extraction and Load</u><br>
 Incremental or Full load?
 What are the Data scope & historical needs?
 What is the expected size of the extracts?
