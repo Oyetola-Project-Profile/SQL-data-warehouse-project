@@ -30,6 +30,8 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
   	- [Analyzing: Explore Business Objects](#analyzing-explore-business-objects)
   	- [Coding: Data Integration](#coding-data-integration)
   	- [Validate: Data Integration Checks](#validate-data-integration-checks)
+  	- [Document: Draw Data Model of Star Schema](#document-draw-data-model-of-star-schema)
+  	- [Document: Create Data Catalog](#document-create-data-catalog)
   	- []()
 - [YouTube Videos](#youtube-videos)
 
@@ -219,6 +221,8 @@ The dataset is downloaded from two sources, an **ERP** and a **CRM** application
 #### Analyzing: Explore Business Objects
 #### Coding: Data Integration
 #### Validate: Data Integration Checks
+#### Document: Draw Data Model of Star Schema
+#### Document: Create Data Catalog
 
 ---
 ### Data Lineage
