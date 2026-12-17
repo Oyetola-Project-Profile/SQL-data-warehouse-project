@@ -190,14 +190,15 @@ How is the data stored in the source system (e.g., SQL Server, Oracle, etc.)? Wh
 Incremental or Full load? What are the Data scope & historical needs? What is the expected size of the extracts? Are there any data volume restrictions or limitations? How to avoid impacting the source system's performance?. Authentication and authorization. Need for token, VPN, ip whitelisting, or SSH Keys.
 
 
+#### Dataset Explained
+The dataset is downloaded from two sources, an **ERP** and a **CRM** application. These are saved in two different folders, and each is comprised of several .CSV files. A **pull extraction method** was used in getting the data, and a **file parsing technique** was used by SQL Server to read them.
+
 #### Coding: Data Ingestion
 
 #### Validating: Data Completeness and Schema Checks
 
 
----
-### Dataset Explained
-The dataset is downloaded from two sources, an **ERP** and a **CRM** application. These are saved in two different folders, and each is comprised of several .CSV files. A **pull extraction method** was used in getting the data, and a **file parsing technique** was used by SQL Server to read them.
+
 
 
 ---
