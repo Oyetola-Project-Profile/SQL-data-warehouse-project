@@ -169,7 +169,7 @@ The database and schema were created using the script from the link below.
 
 In a bid to analyze the source system, questions such as the following will be asked:
 
-<u>Business context & Ownership</u><br>
+<ins>Business context & Ownership</ins><br>
 Who owns the data?<br>
 What business process does it support?<br>
 System and data documentation.<br>
