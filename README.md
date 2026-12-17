@@ -170,22 +170,22 @@ The database and schema were created using the script from the link below.
 In a bid to analyze the source system, questions such as the following will be asked:
 
 <u>Business context & Ownership</u><br>
-Who owns the data?
-What business process does it support?
-System and data documentation.
-Data model and data catalog.
+Who owns the data?<br>
+What business process does it support?<br>
+System and data documentation.<br>
+Data model and data catalog.<br>
 
-<u>Architecture & Technology</u><br>
-How is it stored, i.e., what database (SQL Server, Oracle, etc)?
-What are the integration capabilities?
+<u>Architecture & Technology</u> <br>
+How is it stored, i.e., what database (SQL Server, Oracle, etc)?<br>
+What are the integration capabilities?<br>
 
-<u>Extraction and Load</u><br>
-Incremental or Full load?
-What are the Data scope & historical needs?
-What is the expected size of the extracts?
-Are there any data volume restrictions or limitations?
-How to avoid impacting the source system's performance
-Authentication and authorization. Need for token, VPN, ip whitelisting, SSH Keys)
+<u>Extraction and Load</u> <br>
+Incremental or Full load?<br>
+What are the Data scope & historical needs?<br>
+What is the expected size of the extracts?<br>
+Are there any data volume restrictions or limitations?<br>
+How to avoid impacting the source system's performance<br>
+Authentication and authorization. Need for token, VPN, ip whitelisting, SSH Keys)<br>
 
 
 #### Coding: Data Ingestion
