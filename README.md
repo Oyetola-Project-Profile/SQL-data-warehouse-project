@@ -225,7 +225,7 @@ The dataset is downloaded from two sources, an **ERP** and a **CRM** application
 #### Document: Create Data Catalog
 
 ---
-### Data Lineage
+<ins>Data Lineage</ins>
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20linage.png?raw=true)
 
 
