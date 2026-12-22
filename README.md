@@ -194,14 +194,13 @@ In this project, the dataset is downloaded from two sources, an **ERP** and a **
 The method used to bring data into the target system in this project is **Bulk Insert**. The Bulk Insert method loads a massive amount of data from files such as CSV	into the database. Bulk Insert differs from the **Insert** method, which loads data row by row.<br>
 
 The specifications of the **Bulk Insert** are as follows:<br>
-$\color{blue}{\textsf{BULK INSERT}}$
-`BULK INSERT`bronze.crm_cust_info <br>
-`FROM` 'c:\mydocument\data_project_portfolio\datawarehous\dataset\crm\cust_info.csv'<br>
-`WITH` <br>
+$\color{blue}{\textsf{`BULK INSERT`}}$ bronze.crm_cust_info <br>
+$\color{blue}{\textsf{FROM}}$ 'c:\mydocument\data_project_portfolio\datawarehous\dataset\crm\cust_info.csv'<br>
+$\color{blue}{\textsf{WITH}}$` <br>
 ( <br>
-	`FIRSTROW` = 2, <br>
-	`FIELDTERMINATOR` = ',', <br>
-	`TABLOCK` <br>
+	$\color{blue}{\textsf{FIRSTROW}}$ = 2, <br>
+	$\color{blue}{\textsf{FIELDTERMINATOR}}$ = ',', <br>
+	$\color{blue}{\textsf{TABLOCK}}$ <br>
 );<br>
 
 
