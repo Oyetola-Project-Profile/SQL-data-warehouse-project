@@ -25,14 +25,12 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
   	- [Document: Draw Data Integration](#document-draw-data-integration)
   	- [Coding: Data Cleansing](#coding-data-cleansing)
   	- [Validate: Data Correctness Check](#validate-data-correctness-check)
-  	- []()
 - [Build Gold Layer](#build-gold-layer)
   	- [Analyzing: Explore Business Objects](#analyzing-explore-business-objects)
   	- [Coding: Data Integration](#coding-data-integration)
   	- [Validate: Data Integration Checks](#validate-data-integration-checks)
   	- [Document: Draw Data Model of Star Schema](#document-draw-data-model-of-star-schema)
   	- [Document: Create Data Catalog](#document-create-data-catalog)
-  	- []()
 - [YouTube Videos](#youtube-videos)
 
 
