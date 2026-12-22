@@ -211,6 +211,8 @@ $\color{red}{\textsf{WARNING}}$ <br>
 Running the code above more than once will duplicate the data in the target database; therefore, the following line must be written above the bulk insert code:<br>
 $\color{blue}{\textsf{TRUNCATE TABLE}}$ bronze.crm_cust_info <br>
 
+This was done for the six(6) files from the source system, and because this will be used frequently, it was wrapped in a **Stored Procedure**
+
 
 #### Validating: Data Completeness and Schema Checks
 
