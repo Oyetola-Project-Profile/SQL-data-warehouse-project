@@ -213,6 +213,11 @@ $\color{blue}{\textsf{TRUNCATE TABLE}}$ bronze.crm_cust_info <br>
 
 This was done for the six(6) files from the source system, and because this will be used frequently, it was wrapped in a **Stored Procedure** called **bronze.load_bronze**
 
+The Result message has been modified to communicate a better output. Below is the original message.
+![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/USE%20NO%20PRINT%20for%20Msg.png)
+
+Here is the modified message below.
+![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/USE%20PRINT%20for%20Msg.gif)
 
 #### Validating: Data Completeness and Schema Checks
 
