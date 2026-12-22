@@ -175,11 +175,10 @@ The database and schema were created using the script from the link below.
 ### Build Bronze Layer
 
 #### Analyzing: Source System
-
 In a bid to analyze the source system, questions such as the following will be asked:
 
 <ins>Business context & Ownership</ins> <br>
-Who owns the data? What business process does it support? What system and data documentation exist and,  is there a data model and data catalog?
+Who owns the data? What business process does it support? What system and data documentation exist, and  is there a data model and data catalog?
 
 <ins>Architecture & Technology</ins> <br>
 How is the data stored in the source system (e.g., SQL Server, Oracle, etc.)? What are the integration capabilities?
@@ -189,9 +188,11 @@ Incremental or Full load? What are the Data scope & historical needs? What is th
 
 
 #### Dataset Explained
-The dataset is downloaded from two sources, an **ERP** and a **CRM** application. These are saved in two different folders, and each is comprised of several .CSV files. A **pull extraction method** was used in getting the data, and a **file parsing technique** was used by SQL Server to read them.
+In this project, the dataset is downloaded from two sources, an **ERP** and a **CRM** application. These are saved in two different folders, and each is comprised of several .CSV files. A **pull extraction method** was used to get the data, and a **file parsing technique** was used by SQL Server to read them.
 
 #### Coding: Data Ingestion
+
+
 
 #### Validating: Data Completeness and Schema Checks
 
