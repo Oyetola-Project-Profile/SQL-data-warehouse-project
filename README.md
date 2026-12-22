@@ -196,7 +196,7 @@ The method used to bring data into the target system in this project is **Bulk I
 The specifications of the **Bulk Insert** are as follows:<br>
 
 $\color{blue}{\textsf{BULK INSERT}}$ bronze.crm_cust_info <br>
-$\color{blue}{\textsf{FROM}}$ $\color{red}{\textsf{'c:\mydocument\dataprojectportfolio\datawarehous\dataset\crm\custinfo.csv'}}$ <br>
+$\color{blue}{\textsf{FROM}}$ $\color{red}{\textsf{'c:\mydocument\dataprojectportfolio\datawarehouse\dataset\crm\custinfo.csv'}}$ <br>
 $\color{blue}{\textsf{WITH}}$` <br>
 ( <br>
 	$\color{blue}{\textsf{FIRSTROW}}$ = 2, <br>
@@ -205,7 +205,10 @@ $\color{blue}{\textsf{WITH}}$` <br>
 );<br>
 
 
-
+The code above loads data to our database; however, this needs to be tested to ensure the right data in each field/column and that the number of rows matches those of the source system.
+$\color{blue}{\textsf{WARNING}}$ <br>
+Running the code above more than once will duplicate the data in the target database; therefore, the following line must be written above the bulk insert code
+$\color{blue}{\textsf{TRUNCATE TABLE}}$ bronze.crm_cust_info <br>
 
 
 #### Validating: Data Completeness and Schema Checks
