@@ -192,6 +192,7 @@ In this project, the dataset is downloaded from two sources, an **ERP** and a **
 
 #### Coding: Data Ingestion
 The method used to bring data into the target system in this project is **Bulk Insert**. The Bulk Insert method loads a massive amount of data from files such as CSV	into the database. Bulk Insert differs from the **Insert** method, which loads data row by row.<br>
+
 The specifications of the **Bulk Insert** are as follows:<br>
 `BULK INSERT`<br>
 `FROM` <br>
