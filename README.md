@@ -230,6 +230,8 @@ Here is the modified message below.<br>
 
 #### Validating: Data Completeness and Schema Checks
 
+The table structure from the source system, as well as the columns (fields), the data type, and the number of records, has been checked to ascertain completeness.<br>
+
 Below are the scripts (code) for creating the data definition language for the bronze layer and the stored procedure to load the bronze layer
 
 [ddl_bronze.sql](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/scripts/bronze/ddl_bronze.sql)<br>
