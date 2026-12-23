@@ -195,15 +195,6 @@ The method used to bring data into the target system in this project is **Bulk I
 
 The specifications of the **Bulk Insert** are as follows:<br>
 
-$\color{blue}{\textsf{BULK INSERT}}$ bronze.crm_cust_info <br>
-$\color{blue}{\textsf{FROM}}$ $\color{red}{\textsf{'c:\mydocument\dataprojectportfolio\datawarehouse\dataset\crm\custinfo.csv'}}$ <br>
-$\color{blue}{\textsf{WITH}}$` <br>
-( <br>
-	$\color{blue}{\textsf{FIRSTROW}}$ = 2, <br>
-	$\color{blue}{\textsf{FIELDTERMINATOR}}$ = ',', <br>
-	$\color{blue}{\textsf{TABLOCK}}$ <br>
-);<br>
-
 ```sql
 BULK INSERT bronze.crm_cust_info 
 FROM 'c:\mydocument\dataprojectportfolio\datawarehouse\dataset\crm\custinfo.csv' 
