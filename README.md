@@ -213,7 +213,8 @@ $\color{blue}{\textsf{TRUNCATE TABLE}}$ bronze.crm_cust_info <br>
 
 This was done for the six(6) files from the source system, and because this will be used frequently, it was wrapped in a **Stored Procedure** called **bronze.load_bronze**
 
-The Result message has been modified to communicate a better output. A printout of tables being truncated and inserted has been added to the message. Likewise, the duration for loading each table has been added to the message. Also, in the event of an error occurring, the $\color{purple}{\textsf{ERROR MESSAGE}}$ and $\color{purple}{\textsf{ERROR NUMBER}}$ will be displayed. <br> 
+The Result message has been modified to communicate a better output. The message now includes a printout of tables being truncated and inserted. The message also includes the duration for loading each table and the entire Bronze layer. Also, in the event of an error occurring, the $\color{purple}{\textsf{ERROR MESSAGE}}$ and $\color{purple}{\textsf{ERROR NUMBER}}$ will be displayed. <br> 
+
 Below is the original message.<br>
 
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/USE%20NO%20PRINT%20for%20Msg.png)
