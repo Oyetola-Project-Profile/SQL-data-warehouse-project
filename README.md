@@ -227,7 +227,7 @@ Here is the modified message below.<br>
 
 Below are the scripts (code) for creating the data definition language for the bronze layer and the stored procedure to load the bronze layer
 
-[ddl_bronze.sql](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/scripts/bronze/ddl_bronze.sql)
+[ddl_bronze.sql](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/scripts/bronze/ddl_bronze.sql)<br>
 [proc_load_bronze.sql](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/scripts/bronze/proc_load_bronze.sql)
 
 
