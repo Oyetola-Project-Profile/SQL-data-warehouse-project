@@ -204,6 +204,17 @@ $\color{blue}{\textsf{WITH}}$` <br>
 	$\color{blue}{\textsf{TABLOCK}}$ <br>
 );<br>
 
+```sql
+BULK INSERT bronze.crm_cust_info 
+FROM 'c:\mydocument\dataprojectportfolio\datawarehouse\dataset\crm\custinfo.csv' 
+WITH
+( 
+	FIRSTROW = 2, 
+	FIELDTERMINATOR = ',', 
+	TABLOCK
+);
+```
+
 
 The code above loads data to our database; however, this needs to be tested to ensure the right data in each field/column and that the number of rows matches those of the source system. <br>
 
