@@ -214,7 +214,7 @@ Running the code above more than once will duplicate the data in the target data
 
 ```sql
 TRUNCATE TABLE bronze.crm_cust_info 
-```<br>
+```
 
 This was done for the six(6) files from the source system, and because this will be used frequently, it was wrapped in a **Stored Procedure** called **bronze.load_bronze**
 
