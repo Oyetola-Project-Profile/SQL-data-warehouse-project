@@ -250,7 +250,7 @@ Below are the scripts (code) for creating the data definition language for the b
 #### Document: Draw Data Integration
 
 <ins>Data Integration</ins>
-![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20integration.png?raw=true)
+![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/Data%20Integration%20Siver.png)
 
 #### Coding: Data Cleansing
 #### Validate: Data Correctness Check
