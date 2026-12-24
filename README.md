@@ -74,7 +74,7 @@ A mind map depicting the types of data architecture can be seen below. For this 
 ---
 #### Design Data Layer
 
-In this project, the **Medallion Architecture** was selected among other data warehouse approaches. In this section the specifications for each layer, that is,  Bronze, Silver and Gold, are spelt out as seen in the display below.
+In this project, the **Medallion Architecture** was selected among other data warehouse approaches. In this section the specifications for each layer, that is,  Bronze, Silver, and Gold, are spelt out as seen in the display below.
 
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/data%20layers.png?raw=true)
 
@@ -222,7 +222,7 @@ The Result message has been modified to communicate a better output. The message
 ```sql
 DECLARE @start_time DATETIME, @end_time DATETIME, @batch_start_time DATETIME, @batch_end_time DATETIME;
 ```
-Also, in the event of an error occurring, the $\color{purple}{\textsf{ERROR MESSAGE}}$ and $\color{purple}{\textsf{ERROR NUMBER}}$ will be displayed. <br> 
+Also, the Try ... Catch method has been used. In the event of an error occurring, the $\color{purple}{\textsf{ERROR MESSAGE}}$ and $\color{purple}{\textsf{ERROR NUMBER}}$ will be displayed. <br> 
 
 Below is the original message.<br>
 
