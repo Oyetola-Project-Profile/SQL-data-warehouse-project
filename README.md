@@ -259,7 +259,7 @@ The tables in the bronze layer were queried in order to  understand each one and
 
 
 #### Document: Draw Data Integration
-After querying the bronze layer tables, the knowledge derived has been depicted below:
+After querying the bronze layer tables, the knowledge derived has been depicted below:<br>
 <ins>Data Integration</ins>
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/Data%20Integration%20Siver.png)
 
