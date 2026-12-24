@@ -264,7 +264,7 @@ After querying the bronze layer tables, the knowledge derived has been depicted 
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/Data%20Integration%20Siver.png)
 
 #### Coding: Data Cleansing
-From the **Design Data Layer** section above, the object type for the silver layer is tables. Furthermore, additional columns were added to capture the metadata. Some metadata columns are create date, update date, file location, and source system. In this project, the create date was added with the data type `DATETIME2` and a default value of `GETDATE()`
+From the **Design Data Layer** section above, the object type for the silver layer is tables. The bronze layer tables are similar to those of the silver layer, but an extra column is added to the silver layer tables to capture metadata. Some metadata columns are create date, update date, file location, and source system. In this project, the create date was added with the data type `DATETIME2` and a default value of `GETDATE()`
 
 
 
