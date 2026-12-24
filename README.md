@@ -247,8 +247,19 @@ Below are the scripts (code) for creating the data definition language for the b
 ### Build Silver Layer
 
 #### Analyzing: Explore and Understand Data
-#### Document: Draw Data Integration
+The tables in the bronze layer were queried in order to  understand each one and the relationships among them. This has been documented in the next section below by a diagram.
+```sql
+	select top (1000)  * from bronze.crm_cust_info
+	select top (1000)  * from bronze.crm_prd_info
+	select top (1000)  * from bronze.crm_sales_details
+	select top (1000)  * from bronze.erp_cust_az12
+	select top (1000)  * from bronze.erp_loc_a101
+	select top (1000)  * from bronze.erp_px_cat_g1v2
+```
 
+
+#### Document: Draw Data Integration
+After querying the bronze layer tables, the knowledge derived has been depicted below:
 <ins>Data Integration</ins>
 ![Alt text](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/docs/Data%20Integration%20Siver.png)
 
