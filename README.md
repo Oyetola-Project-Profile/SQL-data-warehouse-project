@@ -188,7 +188,9 @@ Incremental or Full load? What are the Data scope & historical needs? What is th
 
 
 #### Dataset Explained
-In this project, the dataset is downloaded from two sources, an **ERP** and a **CRM** application. These are saved in two different folders, and each is comprised of several .CSV files. A **pull extraction method** was used to get the data, and a **file parsing technique** was used by SQL Server to read them.
+In this project, the dataset is downloaded from two sources, an **ERP** and a **CRM** application. These are saved in two different folders, and each is comprised of several .CSV files. A **pull extraction method** was used to get the data, and a **file parsing technique** was used by SQL Server to read them.<br>
+Here is the link to the dataset.
+[DataSet](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/tree/main/dataset)
 
 #### Coding: Data Ingestion
 The method used to bring data into the target system in this project is **Bulk Insert**. The Bulk Insert method loads a massive amount of data from files such as CSV	into the database. Bulk Insert differs from the **Insert** method, which loads data row by row.<br>
