@@ -269,7 +269,8 @@ After querying the bronze layer tables, the knowledge derived has been depicted 
 From the **Design Data Layer** section above, the object type for the silver layer is tables. The bronze layer tables are similar to those of the silver layer, but an extra column is added to the silver layer tables to capture metadata. Some metadata columns are: create date, update date, file location, and source system. In this project, the create date was added with the data type `DATETIME2` and a default value of `GETDATE()`
 
 #### Clean & Load: bronze.crm_cust_info
-The first check is for nulls and duplicates in the IDs, and the code below does that. 
+
+(1) The first check is for nulls and duplicates in the IDs, and the code below does that. 
 
 ```sql
 SELECT cust_id, COUNT(*)
@@ -277,18 +278,40 @@ FROM bronze.crm_cust_info
 GROUP BY cust_id
 HAVING COUNT(*) > 1 OR cust_id IS NULL
 ```
-Upon seeing duplicates and nulls in the IDs, IDs with the most recent date or time will be selected and others discarded.
+Upon seeing duplicates and nulls in the ID column, IDs with the most recent date or time will be selected and others discarded. The code below solves this.
 ```SQL
 SELECT * FROM 
 (
-	SELECT 
-	* ,
-	ROW_NUMBER() OVER(PARTITION BY cst_id ORDER BY cst_create_date DESC) AS flag_last
+	SELECT 	* ,
+			ROW_NUMBER() OVER(PARTITION BY cst_id ORDER BY cst_create_date DESC) AS flag_last
 	FROM bronze.crm_cust_info
 	WHERE cst_id IS NOT NULL	
 
 ) t WHERE flag_last = 1	
 ```
+
+
+
+(2) Checking for leading and trailing spaces. The code below was used to identify values with unwanted spaces.
+```sql
+		SELECT CST_FIRSTNAME
+		FROM bronze.crm_cust_info
+		WHERE cst_firstname != TRIM(cst_firstname)
+		
+		SELECT cst_lastname
+		FROM bronze.crm_cust_info
+		WHERE cst_firstname != TRIM(cst_lastname)
+```
+The following lines were used to remove the unwanted spaces:
+```SQL
+	SELECT 
+	TRIM(cst_firstname) AS cst_firstname
+	TRIM(cst_lastname) AS cst_lastname
+	FROM
+
+```
+
+
 
 #### Validate: Data Correctness Check
 
