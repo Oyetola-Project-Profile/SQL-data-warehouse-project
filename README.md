@@ -268,6 +268,15 @@ After querying the bronze layer tables, the knowledge derived has been depicted 
 #### Coding: Data Cleansing
 From the **Design Data Layer** section above, the object type for the silver layer is tables. The bronze layer tables are similar to those of the silver layer, but an extra column is added to the silver layer tables to capture metadata. Some metadata columns are: create date, update date, file location, and source system. In this project, the create date was added with the data type `DATETIME2` and a default value of `GETDATE()`
 
+#### Clean & Load: bronze.crm_cust_info
+The first check is for nulls and duplicates. 
+
+```sql
+SELECT cust_id, COUNT(*)
+FROM bronze.crm_cust_info
+GROUP BY cust_id
+HAVING COUNT(*) > 1
+```
 
 
 
