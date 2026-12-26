@@ -339,7 +339,7 @@ Once all transformations have been carried out, we load them into the silver lay
 
 ```sql
 INSERT INTO silver.crm_cust_info
-(
+	(
 	   [cst_id]
       ,[cst_key]
       ,[cst_firstname]
@@ -347,7 +347,7 @@ INSERT INTO silver.crm_cust_info
       ,[cst_marital_status]
       ,[cst_gndr]
       ,[cst_create_date]
-)
+	)
 
 SELECT [cst_id]
       ,[cst_key]
