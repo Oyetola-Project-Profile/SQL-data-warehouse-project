@@ -193,7 +193,7 @@ To download and restore the dataset, here is the link. <br>
 [Dataset](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/tree/main/dataset)
 
 #### Coding: Data Ingestion
-According to the Bronze Layer specifications above, we need to create tables that match the structure and data types of the source system. The code below were used in creating six(6) tables for the bronze layer. It checks if the table exists before creating it. Also, the 'GO' batch separator has been used to separate each table. 
+According to the Bronze Layer specifications above, we need to create tables that match the structure and data types of the source system. The code below were used in creating six(6) tables for the bronze layer. It checks if the table exists before creating it. Also, the 'GO' batch separator has been used to separate each table and the script can be run at once.
 
 ```sql
 if OBJECT_ID ('bronze.crm_cust_info','U') is not null
