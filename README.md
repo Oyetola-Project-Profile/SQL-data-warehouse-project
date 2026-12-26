@@ -247,6 +247,7 @@ Below are the scripts (code) for creating the data definition language for the b
 
 ---
 ### Build Silver Layer
+The silver layer is critical as it is the ground for transformation.
 
 #### Analyzing: Explore and Understand Data
 The tables in the bronze layer were queried in order to  understand each one and the relationships among them. This has been documented in the next section below by a diagram.
@@ -270,7 +271,8 @@ From the **Design Data Layer** section above, the object type for the silver lay
 
 #### Clean & Load: bronze.crm_cust_info
 
-(1) The first check is for nulls and duplicates in the IDs, and the code below does that. 
+(1) Checking for nulls and duplicates.
+The ID field must be unique, and the code below does the check. 
 
 ```sql
 	SELECT cust_id, COUNT(*)
@@ -292,7 +294,8 @@ Upon seeing duplicates and nulls in the ID column, IDs with the most recent date
 
 
 
-(2) Checking for leading and trailing spaces. The code below was used to identify values with unwanted spaces, and there are only two(2) columns affected:  cst_firstname and cst_lastname.
+(2) Checking for leading and trailing spaces. 
+The code below was used to identify values with unwanted spaces, and there are only two(2) columns affected:  cst_firstname and cst_lastname.
 ```sql
 	SELECT CST_FIRSTNAME
 	FROM bronze.crm_cust_info
@@ -305,12 +308,32 @@ Upon seeing duplicates and nulls in the ID column, IDs with the most recent date
 The following lines were used to remove the unwanted spaces:
 ```SQL
 	SELECT 
-	TRIM(cst_firstname) AS cst_firstname
-	TRIM(cst_lastname) AS cst_lastname
-	FROM
-
+		TRIM(cst_firstname) AS cst_firstname,
+		TRIM(cst_lastname) AS cst_lastname
+	FROM bronze.crm_cust_info
 ```
 
+(3) Checks for standardization and consistency. 
+The two(2) columns needing this are `cst_marital_status` and `cst_gndr`, and the code below was used to that effect. The UPPER() and TRIM() functions have been added to take care of lowercase and unwanted spaces for future records. 
+```sql
+	SELECT	
+		CASE WHEN cst_marital_status = 'M' THEN 'Married'
+			WHEN cst_marital_status = 'S' THEN 'Single'
+			ELSE 'n/a'
+		END	[cst_marital_status]
+      ,CASE WHEN UPPER(TRIM(cst_gndr)) = 'F' THEN 'Female'
+			WHEN UPPER(TRIM(cst_gndr)) = 'M' THEN 'Male'
+			ELSE 'n/a'
+		END [cst_gndr]
+	FROM 
+	 	(
+			SELECT 	* ,
+				ROW_NUMBER() OVER(PARTITION BY cst_id ORDER BY cst_create_date DESC) AS flag_last
+			FROM bronze.crm_cust_info
+			WHERE cst_id IS NOT NULL	
+
+		) t WHERE flag_last = 1	
+```
 
 
 #### Validate: Data Correctness Check
