@@ -271,7 +271,7 @@ From the **Design Data Layer** section above, the object type for the silver lay
 
 #### Clean & Load: bronze.crm_cust_info
 
-(1) Checking for nulls and duplicates.
+(1) Checking for nulls and duplicates.<br>
 The ID field must be unique, and the code below does the check. 
 
 ```sql
@@ -294,7 +294,7 @@ Upon seeing duplicates and nulls in the ID column, IDs with the most recent date
 
 
 
-(2) Checking for leading and trailing spaces. 
+(2) Checking for leading and trailing spaces. <br>
 The code below was used to identify values with unwanted spaces, and there are only two(2) columns affected:  cst_firstname and cst_lastname.
 ```sql
 	SELECT CST_FIRSTNAME
@@ -313,7 +313,7 @@ The following lines were used to remove the unwanted spaces:
 	FROM bronze.crm_cust_info
 ```
 
-(3) Checks for standardization and consistency. 
+(3) Checks for standardization and consistency. <br>
 The two(2) columns needing this are `cst_marital_status` and `cst_gndr`, and the code below was used to that effect. The UPPER() and TRIM() functions have been added to take care of lowercase and unwanted spaces for future records. 
 ```sql
 	SELECT	
@@ -334,7 +334,7 @@ The two(2) columns needing this are `cst_marital_status` and `cst_gndr`, and the
 
 		) t WHERE flag_last = 1	
 ```
-(4) Loading into the Silver Table.
+(4) Loading into the Silver Table.<br>
 Once all transformations have been carried out, we load them into the silver layer table. This was done as seen below:
 
 ```sql
