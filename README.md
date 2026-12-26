@@ -321,7 +321,7 @@ The two(2) columns needing this are `cst_marital_status` and `cst_gndr`, and the
 			WHEN cst_marital_status = 'S' THEN 'Single'
 			ELSE 'n/a'
 		END	[cst_marital_status]
-      ,CASE WHEN UPPER(TRIM(cst_gndr)) = 'F' THEN 'Female'
+      	,CASE WHEN UPPER(TRIM(cst_gndr)) = 'F' THEN 'Female'
 			WHEN UPPER(TRIM(cst_gndr)) = 'M' THEN 'Male'
 			ELSE 'n/a'
 		END [cst_gndr]
