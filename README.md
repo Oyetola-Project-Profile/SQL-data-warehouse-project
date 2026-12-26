@@ -292,7 +292,7 @@ Upon seeing duplicates and nulls in the ID column, IDs with the most recent date
 
 
 
-(2) Checking for leading and trailing spaces. The code below was used to identify values with unwanted spaces.
+(2) Checking for leading and trailing spaces. The code below was used to identify values with unwanted spaces, and there are only two(2) columns affected:  cst_firstname and cst_lastname.
 ```sql
 	SELECT CST_FIRSTNAME
 	FROM bronze.crm_cust_info
