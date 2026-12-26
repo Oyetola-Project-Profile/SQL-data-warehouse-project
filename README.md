@@ -334,7 +334,7 @@ The two(2) columns needing this are `cst_marital_status` and `cst_gndr`, and the
 
 		) t WHERE flag_last = 1	
 ```
-(4) Loading into the Silver Table.<br>
+(4) Loading into the Silver Table: silver.crm_cust_info <br>
 Once all transformations have been carried out, we load them into the silver layer table. This was done as seen below:
 
 ```sql
