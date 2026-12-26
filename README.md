@@ -273,34 +273,34 @@ From the **Design Data Layer** section above, the object type for the silver lay
 (1) The first check is for nulls and duplicates in the IDs, and the code below does that. 
 
 ```sql
-SELECT cust_id, COUNT(*)
-FROM bronze.crm_cust_info
-GROUP BY cust_id
-HAVING COUNT(*) > 1 OR cust_id IS NULL
+	SELECT cust_id, COUNT(*)
+	FROM bronze.crm_cust_info
+	GROUP BY cust_id
+	HAVING COUNT(*) > 1 OR cust_id IS NULL
 ```
 Upon seeing duplicates and nulls in the ID column, IDs with the most recent date or time will be selected and others discarded. The code below solves this.
 ```SQL
-SELECT * FROM 
-(
-	SELECT 	* ,
-			ROW_NUMBER() OVER(PARTITION BY cst_id ORDER BY cst_create_date DESC) AS flag_last
-	FROM bronze.crm_cust_info
-	WHERE cst_id IS NOT NULL	
-
-) t WHERE flag_last = 1	
+	SELECT * FROM 
+	(
+		SELECT 	* ,
+				ROW_NUMBER() OVER(PARTITION BY cst_id ORDER BY cst_create_date DESC) AS flag_last
+		FROM bronze.crm_cust_info
+		WHERE cst_id IS NOT NULL	
+	
+	) t WHERE flag_last = 1	
 ```
 
 
 
 (2) Checking for leading and trailing spaces. The code below was used to identify values with unwanted spaces.
 ```sql
-		SELECT CST_FIRSTNAME
-		FROM bronze.crm_cust_info
-		WHERE cst_firstname != TRIM(cst_firstname)
-		
-		SELECT cst_lastname
-		FROM bronze.crm_cust_info
-		WHERE cst_firstname != TRIM(cst_lastname)
+	SELECT CST_FIRSTNAME
+	FROM bronze.crm_cust_info
+	WHERE cst_firstname != TRIM(cst_firstname)
+	
+	SELECT cst_lastname
+	FROM bronze.crm_cust_info
+	WHERE cst_firstname != TRIM(cst_lastname)
 ```
 The following lines were used to remove the unwanted spaces:
 ```SQL
