@@ -275,7 +275,7 @@ The first check is for nulls and duplicates.
 SELECT cust_id, COUNT(*)
 FROM bronze.crm_cust_info
 GROUP BY cust_id
-HAVING COUNT(*) > 1
+HAVING COUNT(*) > 1 OR cust_id IS NULL
 ```
 
 
