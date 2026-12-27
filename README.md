@@ -478,7 +478,7 @@ All the checks done above on the bronze.crm_cust_info will be tested against the
 	WHERE cst_lastname != TRIM(cst_lastname)
 ```
 
-When testing for distinct values in the `cst_marital_status` and `cst_gndr` columns:
+When testing for distinct values in the `cst_marital_status` and `cst_gndr` columns:<br>
 For values in the `cst_marital_status` column, the following should appear: 'Married for 'M',  'Single' for 'S ', and 'n/a' for 'NULL'.<br>
 For values in the `cst_gndr` column, the following should appear: 'Male for 'M',  'Female' for 'F' and 'n/a' for 'NULL'.<br>
 
