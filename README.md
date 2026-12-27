@@ -462,7 +462,7 @@ All the checks done above on the bronze.crm_cust_info will be tested against the
 
 
 ```sql
-	SELECT cust_id, COUNT(*)
+	SELECT cst_id, COUNT(*)
 	FROM silver.crm_cust_info
 	GROUP BY cust_id
 	HAVING COUNT(*) > 1 OR cust_id IS NULL
@@ -475,15 +475,18 @@ All the checks done above on the bronze.crm_cust_info will be tested against the
 	
 	SELECT cst_lastname
 	FROM silver.crm_cust_info
-	WHERE cst_firstname != TRIM(cst_lastname)
+	WHERE cst_lastname != TRIM(cst_lastname)
 ```
 
 When testing for distinct values in the `cst_marital_status` and `cst_gndr` columns:
-For values in the `cst_marital_status` column, the following should appear: 'Married for 'M',  'Single' for 'S ', and 'n/a' for 'NULL'.
-For values in the `cst_gndr` column, the following should appear: 'Male for 'M',  'Female' for 'F' and 'n/a' for 'NULL'.
+For values in the `cst_marital_status` column, the following should appear: 'Married for 'M',  'Single' for 'S ', and 'n/a' for 'NULL'.<br>
+For values in the `cst_gndr` column, the following should appear: 'Male for 'M',  'Female' for 'F' and 'n/a' for 'NULL'.<br>
 
 ```sql		
-	SELECT	cst_marital_status, cst_gndr 
+	SELECT	distinct cst_marital_status
+	FROM 	silver.crm_cust_info
+
+	SELECT	distinct cst_gndr 
 	FROM 	silver.crm_cust_info
 ```
 
