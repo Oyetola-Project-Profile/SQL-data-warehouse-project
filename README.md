@@ -457,8 +457,35 @@ SELECT [cst_id]
 ) t WHERE flag_last = 1	
 
 ```
+(5) Testing the data loaded into the Silver Layer to ensure cleanliness.
+All the checks done above on the bronze.crm_cust_info will be tested against the silver.crm_cust_info. It is expected that there are no records or all clean data.
 
 
+```sql
+	SELECT cust_id, COUNT(*)
+	FROM silver.crm_cust_info
+	GROUP BY cust_id
+	HAVING COUNT(*) > 1 OR cust_id IS NULL
+```
+
+```sql
+	SELECT CST_FIRSTNAME
+	FROM silver.crm_cust_info
+	WHERE cst_firstname != TRIM(cst_firstname)
+	
+	SELECT cst_lastname
+	FROM silver.crm_cust_info
+	WHERE cst_firstname != TRIM(cst_lastname)
+```
+
+When testing for distinct values in the `cst_marital_status` and `cst_gndr` columns:
+For values in the `cst_marital_status` column, the following should appear: 'Married for 'M',  'Single' for 'S ', and 'n/a' for 'NULL'.
+For values in the `cst_gndr` column, the following should appear: 'Male for 'M',  'Female' for 'F' and 'n/a' for 'NULL'.
+
+```sql		
+	SELECT	cst_marital_status, cst_gndr 
+	FROM 	silver.crm_cust_info
+```
 
 #### Validate: Data Correctness Check
 
