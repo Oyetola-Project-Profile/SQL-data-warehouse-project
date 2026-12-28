@@ -24,9 +24,9 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
   	- [Analyzing: Explore and Understand Data](#analyzing-explore-and-understand-data)
   	- [Document: Draw Data Integration](#document-draw-data-integration)
   	- [Coding: Data Cleansing](#coding-data-cleansing)
-  		- [Clean & Load: bronze.crm_cust_info](#clean-load-bronze-crm-cust-info)
+  		- [Clean and Load: bronze.crm_cust_info](#clean-load-bronze-crm-cust-info)
   		- [Types of Cleansing](#types-of-cleansing)
-		- [Clean & Load: bronze.crm_cust_info](#clean-load-bronze-crm-prod-info)
+		- [Clean and Load: bronze.crm_prod_info](#clean-load-bronze-crm-prod-info)
   	- [Validate: Data Correctness Check](#validate-data-correctness-check)
 - [Build Gold Layer](#build-gold-layer)
   	- [Analyzing: Explore Business Objects](#analyzing-explore-business-objects)
@@ -356,7 +356,7 @@ After querying the bronze layer tables, the knowledge derived has been depicted 
 #### Coding: Data Cleansing
 From the **Design Data Layer** section above, the object type for the silver layer is tables. The bronze layer tables are similar to those of the silver layer, but an extra column is added to the silver layer tables to capture metadata. Some types metadata columns are: create date, update date, file location, and source system. In this project, the create date was added with the data type `DATETIME2` and a default value of `GETDATE()`
 
-##### Clean & Load: bronze.crm_cust_info
+##### Clean and Load: bronze.crm_cust_info
 
 (1) Checking for nulls and duplicates.<br>
 The ID field must be unique, and the code below does the check. 
@@ -500,7 +500,7 @@ For values in the `cst_gndr` column, the following should appear: 'Male for 'M',
 
 
 
-##### Clean & Load: bronze.crm_prod_info
+##### Clean and Load: bronze.crm_prod_info
 
 (1) Checking for nulls and duplicates in the `prd_id` field using the code below.<br>
 
