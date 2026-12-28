@@ -24,6 +24,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
   	- [Analyzing: Explore and Understand Data](#analyzing-explore-and-understand-data)
   	- [Document: Draw Data Integration](#document-draw-data-integration)
   	- [Coding: Data Cleansing](#coding-data-cleansing)
+  		- [Types of Cleansing](#types-of-cleansing)
   	- [Validate: Data Correctness Check](#validate-data-correctness-check)
 - [Build Gold Layer](#build-gold-layer)
   	- [Analyzing: Explore Business Objects](#analyzing-explore-business-objects)
