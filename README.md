@@ -510,9 +510,32 @@ For values in the `cst_gndr` column, the following should appear: 'Male for 'M',
 ```
 This returns no results, meaning this column is good.
 
+(2) Derive other fields. Column `prd_key` is split into two(2) other fields by the codes below:
 
+```sql
+	SELECT TOP (1000) 
+	 	prd_key,
+    	REPLACE(SUBSTRING(prd_key,1,5),'-','_') as cat,
+    	SUBSTRING(prd_key,7,len(prd_key)) as prd_key
+	FROM [DataWarehouse].[bronze].[crm_prd_info]
+```
 
+(3) Check for unwanted spaces in column `prd_nm`.  The code below was used for this, but no results was displayed, indicating no unwanted spaces.
 
+```sql
+	SELECT [prd_nm]
+	FROM bronze.crm_prd_info
+	WHERE [prd_nm] != trim([prd_nm])
+```
+(4) Handled null/missing values by using the ISNULL() function to replace NULLS with '0'.<br>
+This was done on the column `prd_cost`. 
+```sql
+	SELECT 	prd_cost,
+			ISNULL(prd_cost,0)
+	FROM bronze.crm_prd_info
+```
+
+(5) Data enrichment. 
 
 
 
