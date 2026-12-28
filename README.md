@@ -489,6 +489,13 @@ For values in the `cst_gndr` column, the following should appear: 'Male for 'M',
 	SELECT	distinct cst_gndr 
 	FROM 	silver.crm_cust_info
 ```
+##### Types of Cleansing:
+- Removing unwanted spaces using the TRIM() function.
+- Normalization and Standardization using the CASE statement to fill coded values.
+- Remove duplicates by using the Windows function in a subquery.
+- Handled null/missing values by using the CASE statement and specifying the 'n/a' for NULLS
+
+
 
 #### Validate: Data Correctness Check
 
