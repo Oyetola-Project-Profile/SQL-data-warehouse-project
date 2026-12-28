@@ -537,7 +537,18 @@ This was done on the column `prd_cost`.
 	FROM bronze.crm_prd_info
 ```
 
-(5) Data enrichment. 
+(5) Data enrichment. The code in the `prd_line` column were changed to be friendly rather than cryptic.
+```sql
+	SELECT 
+	CASE UPPER(TRIM(prd_line))
+		WHEN 'M' THEN 'Mountain'
+		WHEN 'R' THEN 'Road'
+		WHEN 'O' THEN 'Other Sales'
+		WHEN 'T' THEN 'Touring'
+		ELSE 'n/a'
+	END AS prd_line
+	FROM bronze.crm_prd_info
+```
 
 
 
