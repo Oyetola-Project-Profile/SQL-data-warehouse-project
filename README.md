@@ -364,7 +364,7 @@ The ID field must be unique, and the code below does the check.
 	GROUP BY cst_id
 	HAVING COUNT(*) > 1 OR cst_id IS NULL
 ```
-Upon seeing duplicates and nulls in the ID column, IDs with the most recent date or time will be selected and others discarded. The code below solves this.
+Upon seeing duplicates and nulls in the cst_id column, IDs with the most recent date or time will be selected and others discarded. The code below solves this.
 ```SQL
 	SELECT * FROM 
 	(
