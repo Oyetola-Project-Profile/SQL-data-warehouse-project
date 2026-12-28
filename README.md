@@ -359,10 +359,10 @@ From the **Design Data Layer** section above, the object type for the silver lay
 The ID field must be unique, and the code below does the check. 
 
 ```sql
-	SELECT cust_id, COUNT(*)
+	SELECT cst_id, COUNT(*)
 	FROM bronze.crm_cust_info
-	GROUP BY cust_id
-	HAVING COUNT(*) > 1 OR cust_id IS NULL
+	GROUP BY cst_id
+	HAVING COUNT(*) > 1 OR cst_id IS NULL
 ```
 Upon seeing duplicates and nulls in the ID column, IDs with the most recent date or time will be selected and others discarded. The code below solves this.
 ```SQL
@@ -464,8 +464,8 @@ All the checks done above on the bronze.crm_cust_info will be tested against the
 ```sql
 	SELECT cst_id, COUNT(*)
 	FROM silver.crm_cust_info
-	GROUP BY cust_id
-	HAVING COUNT(*) > 1 OR cust_id IS NULL
+	GROUP BY cst_id
+	HAVING COUNT(*) > 1 OR cst_id IS NULL
 ```
 
 ```sql
