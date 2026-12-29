@@ -517,7 +517,7 @@ This returns no results, meaning this column is good.
 ```sql
 	SELECT TOP (1000) 
 	 	prd_key,
-    	REPLACE(SUBSTRING(prd_key,1,5),'-','_') as cat,
+    	REPLACE(SUBSTRING(prd_key,1,5),'-','_') as cat_id,
     	SUBSTRING(prd_key,7,len(prd_key)) as prd_key
 	FROM [DataWarehouse].[bronze].[crm_prd_info]
 ```
@@ -533,7 +533,7 @@ This returns no results, meaning this column is good.
 This was done on the column `prd_cost`. 
 ```sql
 	SELECT 	prd_cost,
-			ISNULL(prd_cost,0)
+			ISNULL(prd_cost,0) AS prd_cost
 	FROM bronze.crm_prd_info
 ```
 
@@ -566,7 +566,36 @@ Solving the result sets from the code above.
 		CAST(LEAD(prd_end_dt) OVER(PARTITION BY prd_key ORDER BY prd_start_dt) -1 AS DATE) AS prd_end_dt
 	FROM bronze.crm_prd_info
 ```
-It should be noted that the DDL code for creating the silver table, silver.crm_prd_info, was modified to accommodate the result set. Namely, changing the DATETIME data type to DATE for columns `prd_start_dt` and `prd_end_dt`.
+It should be noted that the DDL code for creating the silver table, silver.crm_prd_info, was modified to accommodate the result set. Specifically, the DATETIME data type was changed to DATE for columns `prd_start_dt` and `prd_end_dt`.
+
+(7) Loading into the Silver Table: silver.crm_prd_info
+```sql
+INSERT INTO silver.crm_prd_info
+	  ( [prd_id]
+      ,[cat_id]
+      ,[prd_key]
+      ,[prd_nm]
+      ,[prd_cost]
+      ,[prd_line]
+      ,[prd_start_dt]
+      ,[prd_end_dt])
+SELECT
+	prd_id,
+	REPLACE(SUBSTRING(prd_key,1,5),'-','_') as cat_id,
+    SUBSTRING(prd_key,7,len(prd_key)) as prd_key,
+	prd_nm,
+	ISNULL(prd_cost,0) AS prd_cost,
+	CASE UPPER(TRIM(prd_line))
+		WHEN 'M' THEN 'Mountain'
+		WHEN 'R' THEN 'Road'
+		WHEN 'O' THEN 'Other Sales'
+		WHEN 'T' THEN 'Touring'
+		ELSE 'n/a'
+	END AS prd_line,
+	CAST(prd_start_dt AS DATE) AS prd_start_dt,
+	CAST(LEAD(prd_end_dt) OVER(PARTITION BY prd_key ORDER BY prd_start_dt) -1 AS DATE) AS prd_end_dt
+FROM DataWarehouse.bronze.crm_prd_info
+
 
 #### Validate: Data Correctness Check
 
