@@ -25,6 +25,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
   	- [Document: Draw Data Integration](#document-draw-data-integration)
   	- [Coding: Data Cleansing](#coding-data-cleansing)
   		- [Clean and Load bronze.crm_cust_info](#clean-and-load-bronzecrmcustinfo)
+		- [Clean and Load bronze.crm_cust_info](#clean-and-load-bronzecrmcustinfo)
   		- [Types of Cleansing](#types-of-cleansing)
 		- [Clean and Load bronze.crm_prod_info](#clean-load-bronze-crm-prod-info)
   	- [Validate: Data Correctness Check](#validate-data-correctness-check)
