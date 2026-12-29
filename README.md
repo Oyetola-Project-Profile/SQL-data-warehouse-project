@@ -26,7 +26,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
   	- [Coding: Data Cleansing](#coding-data-cleansing)
 		- [Clean and Load bronze.crm_cust_info](#clean-and-load-bronzecrm_cust_info)
   		- [Types of Cleansing](#types-of-cleansing)
-		- [Clean and Load bronze.crm_prod_info](#clean-load-bronzecrm_prod_info)
+		- [Clean and Load bronze.crm_prod_info](#clean-and-load-bronzecrm_prod_info)
   	- [Validate: Data Correctness Check](#validate-data-correctness-check)
 - [Build Gold Layer](#build-gold-layer)
   	- [Analyzing: Explore Business Objects](#analyzing-explore-business-objects)
