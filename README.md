@@ -529,7 +529,15 @@ This returns no results, meaning this column is good.
 	FROM bronze.crm_prd_info
 	WHERE [prd_nm] != trim([prd_nm])
 ```
-(4) Handled null/missing values by using the ISNULL() function to replace NULLS with '0'.<br>
+(4) Checking for NULLS and negative values in the prd_cost column
+```sql
+	SELECT 	prd_cost,
+			ISNULL(prd_cost,0) AS prd_cost
+	FROM bronze.crm_prd_info
+	WHERE prd_cost < 0 OR prd_cost IS NULL
+```
+
+Handled null values by using the ISNULL() function to replace NULLS with '0'.<br>
 This was done on the column `prd_cost`. 
 ```sql
 	SELECT 	prd_cost,
@@ -594,7 +602,41 @@ SELECT
 	END AS prd_line,
 	CAST(prd_start_dt AS DATE) AS prd_start_dt,
 	CAST(LEAD(prd_end_dt) OVER(PARTITION BY prd_key ORDER BY prd_start_dt) -1 AS DATE) AS prd_end_dt
-FROM DataWarehouse.bronze.crm_prd_info
+FROM bronze.crm_prd_info
+```
+(8) Testing the data loaded into **silver.crm_prd_info**
+Testing for duplicates
+```sql
+	SELECT prd_id, COUNT(*)
+	FROM silver.crm_prd_info
+	group by prd_id
+	HAVING prd_id IS NULL or COUNT(*) > 1
+```
+
+Test for unwanted spaces
+```sql
+	SELECT prd_nm
+	FROM silver.crm_prd_info
+	WHERE prd_nm != trim(prd_nm)
+```
+Test for NULLS or negative values; there should be '0' instead.
+```sql
+	SELECT 	prd_cost
+	FROM silver.crm_prd_info
+	WHERE prd_cost < 0 OR prd_cost IS NULL
+```
+Testing data enrichment to see no cryptic values
+```sql
+	SELECT DISTINCT prd_line
+	FROM silver.crm_prd_info
+```
+Test that prd_end_dt is not less than prd_start_dt
+```sql
+	SELECT 
+		prd_start_dt,
+		prd_end_dt
+	FROM silver.crm_prd_info
+	WHERE prd_end_dt < prd_start_dt
 ```
 
 #### Validate: Data Correctness Check
