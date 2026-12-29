@@ -25,8 +25,9 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
   	- [Document: Draw Data Integration](#document-draw-data-integration)
   	- [Coding: Data Cleansing](#coding-data-cleansing)
 		- [Clean and Load bronze.crm_cust_info](#clean-and-load-bronzecrm_cust_info)
-  		- [Types of Transformation on bronze.crm_cust_info](#types-of-transformation-on-bronzecrm_cust_info)
-		- [Clean and Load bronze.crm_prod_info](#clean-and-load-bronzecrm_prod_info)
+  		- [Types of Transformations on bronze.crm_cust_info](#types-of-transformation-on-bronzecrm_cust_info)
+		- [Clean and Load bronze.crm_prd_info](#clean-and-load-bronzecrm_prod_info)
+		- [Types of Transformations on bronze.crm_prd_info](#types-of-transformation-on-bronzecrm_prd_info)
   	- [Validate: Data Correctness Check](#validate-data-correctness-check)
 - [Build Gold Layer](#build-gold-layer)
   	- [Analyzing: Explore Business Objects](#analyzing-explore-business-objects)
@@ -492,7 +493,7 @@ For values in the `cst_gndr` column, the following should appear: 'Male for 'M',
 	SELECT	distinct cst_gndr 
 	FROM 	silver.crm_cust_info
 ```
-##### Types of Transformation on bronze.crm_cust_info:
+##### Types of Transformations on bronze.crm_cust_info:
 - Removing unwanted spaces using the TRIM() function.
 - Normalization and Standardization using the CASE statement to fill coded values.
 - Remove duplicates by using the Windows function in a subquery.
@@ -500,7 +501,7 @@ For values in the `cst_gndr` column, the following should appear: 'Male for 'M',
 
 
 
-##### Clean and Load bronze.crm_prod_info
+##### Clean and Load bronze.crm_prd_info
 
 (1) Checking for nulls and duplicates in the `prd_id` field using the code below.<br>
 
@@ -639,7 +640,7 @@ Test that prd_end_dt is not less than prd_start_dt
 	WHERE prd_end_dt < prd_start_dt
 ```
 
-##### Types of Cleansing:
+##### Types of Transformations on bronze.crm_prd_info:
 - Derived columns from the original `prd_key` in bronze.crm_prd_info
 - Handled NULL values by using the ISNULL() function to replace NULLS with '0'
 - Data type casting the date column from DATETIME to DATE
