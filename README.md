@@ -595,7 +595,7 @@ SELECT
 	CAST(prd_start_dt AS DATE) AS prd_start_dt,
 	CAST(LEAD(prd_end_dt) OVER(PARTITION BY prd_key ORDER BY prd_start_dt) -1 AS DATE) AS prd_end_dt
 FROM DataWarehouse.bronze.crm_prd_info
-
+```
 
 #### Validate: Data Correctness Check
 
