@@ -639,6 +639,15 @@ Test that prd_end_dt is not less than prd_start_dt
 	WHERE prd_end_dt < prd_start_dt
 ```
 
+##### Types of Cleansing:
+- Derived columns from the original `prd_key` in bronze.crm_prd_info
+- Handled NULL values by using the ISNULL() function to replace NULLS with '0'
+- Data type casting the date column from DATETIME to DATE
+- Normalization and Standardization using the CASE statement to replace coded values.
+- Data enrichment
+
+
+
 #### Validate: Data Correctness Check
 
 
