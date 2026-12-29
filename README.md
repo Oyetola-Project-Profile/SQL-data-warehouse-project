@@ -25,7 +25,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
   	- [Document: Draw Data Integration](#document-draw-data-integration)
   	- [Coding: Data Cleansing](#coding-data-cleansing)
 		- [Clean and Load bronze.crm_cust_info](#clean-and-load-bronzecrm_cust_info)
-  		- [Types of Cleansing](#types-of-cleansing)
+  		- [Types of Transformation on bronze.crm_cust_info](#types-of-transformation-on-bronzecrm_cust_info)
 		- [Clean and Load bronze.crm_prod_info](#clean-and-load-bronzecrm_prod_info)
   	- [Validate: Data Correctness Check](#validate-data-correctness-check)
 - [Build Gold Layer](#build-gold-layer)
@@ -492,7 +492,7 @@ For values in the `cst_gndr` column, the following should appear: 'Male for 'M',
 	SELECT	distinct cst_gndr 
 	FROM 	silver.crm_cust_info
 ```
-##### Types of Cleansing:
+##### Types of Transformation on bronze.crm_cust_info:
 - Removing unwanted spaces using the TRIM() function.
 - Normalization and Standardization using the CASE statement to fill coded values.
 - Remove duplicates by using the Windows function in a subquery.
