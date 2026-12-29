@@ -332,7 +332,7 @@ Below are the scripts (code) for creating the data definition language for the b
 [proc_load_bronze.sql](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/scripts/bronze/proc_load_bronze.sql)
 
 
-
+↑ Back to Top
 ---
 ### Build Silver Layer
 The silver layer is critical as it is the ground for transformation.
