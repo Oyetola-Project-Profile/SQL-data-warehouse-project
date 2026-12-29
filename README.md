@@ -20,7 +20,6 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
   	- [Dataset Explained](#dataset-explained)
   	- [Coding: Data Ingestion](#coding-data-ingestion)
   	- [Validating: Data Completeness and Schema checks](#validating-data-completeness-and-schema-checks)
-  [Back to Top](#top)
 - [Build Silver Layer](#build-silver-layer)
   	- [Analyzing: Explore and Understand Data](#analyzing-explore-and-understand-data)
   	- [Document: Draw Data Integration](#document-draw-data-integration)
@@ -332,7 +331,7 @@ Below are the scripts (code) for creating the data definition language for the b
 [proc_load_bronze.sql](https://github.com/Oyetola-Project-Profile/SQL-data-warehouse-project/blob/main/scripts/bronze/proc_load_bronze.sql)
 
 
-Back to Top
+
 ---
 ### Build Silver Layer
 The silver layer is critical as it is the ground for transformation.
