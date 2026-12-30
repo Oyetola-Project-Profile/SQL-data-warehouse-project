@@ -699,13 +699,13 @@ No result set was returned, indicating no referential integrity problem.
 	FROM DataWarehouse.bronze.crm_sales_details
 	WHERE sls_cust_id NOT IN (SELECT cst_id FROM silver.crm_cust_info)
 ```
-No result set was returned, indicating no referential integrity issues.
+No results were returned, indicating no referential integrity issues.
 
 (4) Checking for invalid dates on `sls_order_dt`, `sls_ship_dt` and `sls_due_dt`.
 ```sql
 	SELECT  
 			sls_order_dt
-	FROM bronze.crm_sales_details
+	FROM 	bronze.crm_sales_details
 	WHERE   sls_order_dt <= 0 OR        --Where date is less than or equal to 0 
 			LEN(sls_order_dt) != 8 OR   --Where date lenght is not equal to 8 digits
 			sls_order_dt > 20500101 OR  --Where date is greater than 20500101 (unrealistic or outlier dates)
