@@ -28,6 +28,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
   		- [Types of Transformations on bronze.crm_cust_info](#types-of-transformations-on-bronzecrm_cust_info)
 		- [Clean and Load bronze.crm_prd_info](#clean-and-load-bronzecrm_prd_info)
 		- [Types of Transformations on bronze.crm_prd_info](#types-of-transformations-on-bronzecrm_prd_info)
+		- [Clean and Load bronze.crm_sales_details](#clean-and-load-bronzecrm_sales_details)
   	- [Validate: Data Correctness Check](#validate-data-correctness-check)
 - [Build Gold Layer](#build-gold-layer)
   	- [Analyzing: Explore Business Objects](#analyzing-explore-business-objects)
@@ -698,9 +699,48 @@ No result set was returned, indicating no referential integrity problem.
 	FROM DataWarehouse.bronze.crm_sales_details
 	WHERE sls_cust_id NOT IN (SELECT cst_id FROM silver.crm_cust_info)
 ```
-No result set was returned, indicating no referential integrity problem.
+No result set was returned, indicating no referential integrity issues.
 
 (4) Checking for invalid dates on `sls_order_dt`, `sls_ship_dt` and `sls_due_dt`.
+```sql
+		SELECT  
+     			sls_order_dt
+		FROM bronze.crm_sales_details
+		WHERE   sls_order_dt <= 0 OR        --Where date is less than or equal to 0 
+		        LEN(sls_order_dt) != 8 OR   --Where date lenght is not equal to 8 digits
+		        sls_order_dt > 20500101 OR  --Where date is greater than 20500101 (unrealistic or outlier dates)
+		        sls_order_dt < 19000101     --Where date is less than 19000101 (unrealistic or outlier dates)
+```
+To fix the result set returned, see the code below.
+
+```sql
+		SELECT
+    		CASE
+        		WHEN sls_order_dt <= 0
+		          OR LEN(sls_order_dt) != 8
+		          OR sls_order_dt > 20500101
+		          OR sls_order_dt < 19000101
+            	THEN NULL
+        		ELSE CAST(CAST(sls_order_dt AS VARCHAR(8)) AS DATE)
+   			END AS sls_order_dt
+		FROM bronze.crm_sales_details;
+```
+(5) Checking for invalid dates in `sls_ship_dt` and `sls_due_dt` returned no results. However, to capture any future invalid dates, the CASE statement used for `sls_order_dt` was applied to them.
+
+(6) Checking for invalid orders. 
+The normal sequence is to place an order, ship the item, and estimate the due delivery date. <br>
+Meaning, `sls_order_dt` should be less than  `sls_ship_dt` and should be less than `sls_due_dt` 
+
+```sql 
+		SELECT
+		      sls_order_dt
+		      ,sls_ship_dt
+		      ,sls_due_dt
+       FROM bronze.crm_sales_details
+	   WHERE sls_order_dt > sls_ship_dt OR
+	   		 sls_order_dt > sls_due_dt
+```
+The result set was empty. This is a good outcome.
 
 
 
@@ -716,7 +756,7 @@ No result set was returned, indicating no referential integrity problem.
       ,sls_sales
       ,sls_quantity
       ,sls_price
-  FROM DataWarehouse.bronze.crm_sales_details
+  FROM bronze.crm_sales_details
   WHERE sls_ord_num != TRIM(sls_ord_num)
 ```
 
