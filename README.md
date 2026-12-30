@@ -703,13 +703,13 @@ No result set was returned, indicating no referential integrity issues.
 
 (4) Checking for invalid dates on `sls_order_dt`, `sls_ship_dt` and `sls_due_dt`.
 ```sql
-		SELECT  
-     			sls_order_dt
-		FROM bronze.crm_sales_details
-		WHERE   sls_order_dt <= 0 OR        --Where date is less than or equal to 0 
-		        LEN(sls_order_dt) != 8 OR   --Where date lenght is not equal to 8 digits
-		        sls_order_dt > 20500101 OR  --Where date is greater than 20500101 (unrealistic or outlier dates)
-		        sls_order_dt < 19000101     --Where date is less than 19000101 (unrealistic or outlier dates)
+	SELECT  
+			sls_order_dt
+	FROM bronze.crm_sales_details
+	WHERE   sls_order_dt <= 0 OR        --Where date is less than or equal to 0 
+			LEN(sls_order_dt) != 8 OR   --Where date lenght is not equal to 8 digits
+			sls_order_dt > 20500101 OR  --Where date is greater than 20500101 (unrealistic or outlier dates)
+			sls_order_dt < 19000101     --Where date is less than 19000101 (unrealistic or outlier dates)
 ```
 To fix the result set returned, see the code below.
 
@@ -725,9 +725,9 @@ To fix the result set returned, see the code below.
    			END AS sls_order_dt
 		FROM bronze.crm_sales_details;
 ```
-(5) Checking for invalid dates in `sls_ship_dt` and `sls_due_dt` returned no results. However, to capture any future invalid dates, the CASE statement used for `sls_order_dt` was applied to them.
+Checking for invalid dates in `sls_ship_dt` and `sls_due_dt` returned no results. However, to capture any future invalid dates, the CASE statement used for `sls_order_dt` was applied to them.
 
-(6) Checking for invalid orders. 
+(5) Checking for invalid orders. 
 The normal sequence is to place an order, ship the item, and estimate the due delivery date. <br>
 Meaning, `sls_order_dt` should be less than  `sls_ship_dt` and should be less than `sls_due_dt` 
 
@@ -740,25 +740,41 @@ Meaning, `sls_order_dt` should be less than  `sls_ship_dt` and should be less th
 	   WHERE sls_order_dt > sls_ship_dt OR
 	   		 sls_order_dt > sls_due_dt
 ```
-The result set was empty. This is a good outcome.
+The result set was empty, meaning no invalid orders.
 
-
-
+(6) Checking the **business rule** is applied, that is  `sls_sales` = `sls_quantity` * `sls_price`. <br>
+No negative numbers, no zeros, and no NULLS must be enforced.
 
 ```sql
-	SELECT TOP (1000) 
-       sls_ord_num
-      ,sls_prd_key
-      ,sls_cust_id
-      ,sls_order_dt
-      ,sls_ship_dt
-      ,sls_due_dt
-      ,sls_sales
+	SELECT 
+       sls_sales
       ,sls_quantity
       ,sls_price
   FROM bronze.crm_sales_details
-  WHERE sls_ord_num != TRIM(sls_ord_num)
+  WHERE sls_sales != sls_quantity * sls_price OR
+  		sls_sales <= 0 OR sls_quantity <= 0 OR sls_price <= 0 OR
+		sls_sales IS NULL OR sls_quantity IS NULL OR sls_price IS NULL
 ```
+Fixing the business rules enforcement.
+```sql
+	SELECT 
+      old_sls_sales,
+      old_sls_quantity,
+      old_sls_price,
+      CASE 
+            WHEN sls_sales IS NULL OR sls_sales <= 0 OR sls_sales != sls_quantity * sls_price
+            THEN sls_quantity * ABS(sls_price)
+            ELSE sls_sales
+      END AS sls_sales,
+      sls_quantity,
+      CASE 
+            WHEN sls_price IS NULL OR sls_price <= 0 
+            THEN sls_sales / sls_quantity
+            ELSE sls_price
+      END AS sls_price
+  FROM bronze.crm_sales_details
+```
+
 
 #### Validate: Data Correctness Check
 
