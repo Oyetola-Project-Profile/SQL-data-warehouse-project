@@ -645,7 +645,7 @@ Test that prd_end_dt is not less than prd_start_dt
 - Handled NULL values by using the ISNULL() function to replace NULLS with '0'
 - Data type casting the date column from DATETIME to DATE
 - Normalization and Standardization using the CASE statement to replace coded values.
-- Data enrichment
+- Data enrichment to add new values.
 
 
 
