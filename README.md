@@ -652,15 +652,15 @@ Test that prd_end_dt is not less than prd_start_dt
 (1) Check for unwanted spaces in `sls_ord_num`.
 ```sql
 	SELECT TOP (1000) 
-       sls_ord_num
-    ,sls_prd_key
-    ,sls_cust_id
-    ,sls_order_dt
-    ,sls_ship_dt
-    ,sls_due_dt
-    ,sls_sales
-    ,sls_quantity
-    ,sls_price
+       	sls_ord_num
+    	,sls_prd_key
+    	,sls_cust_id
+    	,sls_order_dt
+    	,sls_ship_dt
+    	,sls_due_dt
+    	,sls_sales
+    	,sls_quantity
+    	,sls_price
   FROM bronze.crm_sales_details
   WHERE sls_ord_num != TRIM(sls_ord_num)
 ```
@@ -669,15 +669,15 @@ The query returns a nil result set, meaning no unwanted spaces in the column.
 (2) Checking the referential integrity (or orphaned records) of the product key in bronze.crm_sales_details and silver.crm_prd_info
 ```sql
 	SELECT TOP (1000) 
-      sls_ord_num
-    ,sls_prd_key
-    ,sls_cust_id
-    ,sls_order_dt
-    ,sls_ship_dt
-    ,sls_due_dt
-    ,sls_sales
-    ,sls_quantity
-    ,sls_price
+      	sls_ord_num
+    	,sls_prd_key
+    	,sls_cust_id
+   	 	,sls_order_dt
+	    ,sls_ship_dt
+	    ,sls_due_dt
+	    ,sls_sales
+	    ,sls_quantity
+	    ,sls_price
   FROM bronze.crm_sales_details
   WHERE sls_prd_key NOT IN (SELECT prd_key FROM silver.crm_prd_info)
 ```
@@ -685,18 +685,18 @@ No result set was returned, indicating no referential integrity problem.
 
 (3) Checking the referential integrity (or orphaned records) of the customer id in bronze.crm_sales_details and silver.crm_cust_info
 ```sql
-SELECT TOP (1000) 
-    sls_ord_num
-    ,sls_prd_key
-    ,sls_cust_id
-    ,sls_order_dt
-    ,sls_ship_dt
-    ,sls_due_dt
-    ,sls_sales
-    ,sls_quantity
-    ,sls_price
-FROM DataWarehouse.bronze.crm_sales_details
-WHERE sls_cust_id NOT IN (SELECT cst_id FROM silver.crm_cust_info)
+	SELECT TOP (1000) 
+		    sls_ord_num
+		    ,sls_prd_key
+		    ,sls_cust_id
+		    ,sls_order_dt
+		    ,sls_ship_dt
+		    ,sls_due_dt
+		    ,sls_sales
+		    ,sls_quantity
+		    ,sls_price
+	FROM DataWarehouse.bronze.crm_sales_details
+	WHERE sls_cust_id NOT IN (SELECT cst_id FROM silver.crm_cust_info)
 ```
 No result set was returned, indicating no referential integrity problem.
 
