@@ -335,7 +335,7 @@ Below are the scripts (code) for creating the data definition language for the b
 
 ---
 ### Build Silver Layer
-The silver layer is critical as it is the ground for transformation.
+The silver layer is critical as it is the ground for transformation. Each table in the bronze layer will be examined, and every column in each table will be inspected for data quality and transformed before being loaded to the silver layer.
 
 #### Analyzing: Explore and Understand Data
 The tables in the bronze layer were queried in order to  understand each one and the relationships among them. This has been documented in the next section below by a diagram.
@@ -647,7 +647,78 @@ Test that prd_end_dt is not less than prd_start_dt
 - Normalization and Standardization using the CASE statement to replace coded values.
 - Data enrichment to add new values.
 
+##### Clean and Load bronze.crm_sales_details
 
+(1) Check for unwanted spaces in `sls_ord_num`.
+```sql
+	SELECT TOP (1000) 
+       sls_ord_num
+    ,sls_prd_key
+    ,sls_cust_id
+    ,sls_order_dt
+    ,sls_ship_dt
+    ,sls_due_dt
+    ,sls_sales
+    ,sls_quantity
+    ,sls_price
+  FROM bronze.crm_sales_details
+  WHERE sls_ord_num != TRIM(sls_ord_num)
+```
+The query returns a nil result set, meaning no unwanted spaces in the column.
+
+(2) Checking the referential integrity (or orphaned records) of the product key in bronze.crm_sales_details and silver.crm_prd_info
+```sql
+	SELECT TOP (1000) 
+      sls_ord_num
+    ,sls_prd_key
+    ,sls_cust_id
+    ,sls_order_dt
+    ,sls_ship_dt
+    ,sls_due_dt
+    ,sls_sales
+    ,sls_quantity
+    ,sls_price
+  FROM bronze.crm_sales_details
+  WHERE sls_prd_key NOT IN (SELECT prd_key FROM silver.crm_prd_info)
+```
+No result set was returned, indicating no referential integrity problem.
+
+(3) Checking the referential integrity (or orphaned records) of the customer id in bronze.crm_sales_details and silver.crm_cust_info
+```sql
+SELECT TOP (1000) 
+    sls_ord_num
+    ,sls_prd_key
+    ,sls_cust_id
+    ,sls_order_dt
+    ,sls_ship_dt
+    ,sls_due_dt
+    ,sls_sales
+    ,sls_quantity
+    ,sls_price
+FROM DataWarehouse.bronze.crm_sales_details
+WHERE sls_cust_id NOT IN (SELECT cst_id FROM silver.crm_cust_info)
+```
+No result set was returned, indicating no referential integrity problem.
+
+(4) Checking for invalid dates on `sls_order_dt`, `sls_ship_dt` and `sls_due_dt`.
+
+
+
+
+```sql
+	SELECT TOP (1000) 
+       sls_ord_num
+      ,sls_prd_key
+      ,sls_cust_id
+      ,sls_order_dt
+      ,sls_ship_dt
+      ,sls_due_dt
+      ,sls_sales
+      ,sls_quantity
+      ,sls_price
+  FROM DataWarehouse.bronze.crm_sales_details
+  WHERE sls_ord_num != TRIM(sls_ord_num)
+```
 
 #### Validate: Data Correctness Check
 
