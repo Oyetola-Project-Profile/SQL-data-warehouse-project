@@ -30,6 +30,8 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 		- [Types of Transformations on bronze.crm_prd_info](#types-of-transformations-on-bronzecrm_prd_info)
 		- [Clean and Load bronze.crm_sales_details](#clean-and-load-bronzecrm_sales_details)
 		- [Types of Transformations on bronze.crm_sales_details](#types-of-transformations-on-bronzecrm_sales_details)
+		- [Clean and Load bronze.erp_cust_az12](#clean-and-load-bronzeerp_cust_az12)
+		- [Types of Transformations on bronze.erp_cust_az12](#types-of-transformations-on-bronzeerp_cust_az12)
   	- [Validate: Data Correctness Check](#validate-data-correctness-check)
 - [Build Gold Layer](#build-gold-layer)
   	- [Analyzing: Explore Business Objects](#analyzing-explore-business-objects)
