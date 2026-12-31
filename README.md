@@ -831,7 +831,9 @@ SELECT
       END AS sls_price
   FROM bronze.crm_sales_details
 ```
-(8) Testing the loaded data in silver.crm_sales_details. Simply copy each checks above and change the schema from bronze to silver <br>
+(8) Testing the loaded data in silver.crm_sales_details. <br> 
+Simply copy each checks above and change the schema from bronze to silver <br>
+
 Testing for invalid date orders. 
 ```sql 
 	SELECT *   
@@ -857,8 +859,89 @@ Testing for negative numbers, zeros, and NULLS in columns `sls_sales` = `sls_qua
 - Data type casting INT to VARCHAR and VARCHAR to DATE
 - Handling invalid data and missing data for the sls_sales by deriving column from existing ones
 
+##### Clean and Load bronze.erp_cust_az12
+(1) Removing the extra characters "NAS" 
+
+```sql
+	SELECT
+		CASE WHEN CID LIKE 'NAS%' THEN SUBSTRING(CID,4,LEN(cid))
+				ELSE CID
+		END as CID
+	FROM bronze.erp_cust_az12
+```
+(2) Checking for invalid dates
+```sql
+	SELECT 
+		bdate
+	FROM bronze.erp_cust_az12
+	WHERE BDATE < '19200101' OR BDATE > GETDATE()
+```
+Fixing invalid dates. 
+```sql
+	SELECT
+		CASE WHEN bdate > GETDATE() THEN NULL
+			 ELSE bdate
+		END as bdate
+	FROM bronze.erp_cust_az12
+```
+(3) Checking for unwanted spaces, missing and invalid Gender 
+```sql
+	SELECT DISTINCT
+		gen
+	FROM  bronze.erp_cust_az12
+```
+Fixing the gender column
+
+```sql
+	SELECT DISTINCT
+		gen,
+		CASE WHEN UPPER(TRIM(gen)) IN ('F', 'Female') THEN 'Female'
+			 WHEN UPPER(TRIM(gen)) IN ('M', 'Male') THEN 'Male'
+			 ELSE 'n/a'
+		END as gen
+FROM  bronze.erp_cust_az12
+```
+
+(4) Inserting into the silver.erp_cust_az12<br>
+```sql
+INSERT INTO silver.erp_cust_az12
+(
+	CID,
+	BDATE,
+	GEN
+)
+SELECT 
+	CASE WHEN CID LIKE 'NAS%' THEN SUBSTRING(CID,4,LEN(cid))
+			ELSE CID
+	END as CID,
+	CASE WHEN bdate > GETDATE() THEN NULL
+		 ELSE bdate
+	END as BDATE,
+	CASE WHEN UPPER(TRIM(gen)) IN ('F', 'Female') THEN 'Female'
+		 WHEN UPPER(TRIM(gen)) IN ('M', 'Male') THEN 'Male'
+		 ELSE 'n/a'
+	END as GEN
+FROM bronze.erp_cust_az12
+```
+(5) Testing the loaded data in silver.erp_cust_az12<br>
+
+Testing for invalid dates
+```sql
+	SELECT 
+		bdate
+	FROM bronze.erp_cust_az12
+	WHERE BDATE < '19200101' OR BDATE > GETDATE()
+```
+
+Testing for unwanted spaces, missing and invalide Gender
+```sql
+	SELECT DISTINCT
+		gen
+	FROM  bronze.erp_cust_az12
+```
 
 
+##### Types of Transformations on bronze.erp_cust_az12:
 
 
 #### Validate: Data Correctness Check
