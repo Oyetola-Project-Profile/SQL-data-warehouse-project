@@ -29,6 +29,7 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 		- [Clean and Load bronze.crm_prd_info](#clean-and-load-bronzecrm_prd_info)
 		- [Types of Transformations on bronze.crm_prd_info](#types-of-transformations-on-bronzecrm_prd_info)
 		- [Clean and Load bronze.crm_sales_details](#clean-and-load-bronzecrm_sales_details)
+		- [Types of Transformations on bronze.crm_sales_details](#types-of-transformations-on-bronzecrm_sales_details)
   	- [Validate: Data Correctness Check](#validate-data-correctness-check)
 - [Build Gold Layer](#build-gold-layer)
   	- [Analyzing: Explore Business Objects](#analyzing-explore-business-objects)
@@ -606,8 +607,8 @@ SELECT
 	CAST(LEAD(prd_end_dt) OVER(PARTITION BY prd_key ORDER BY prd_start_dt) -1 AS DATE) AS prd_end_dt
 FROM bronze.crm_prd_info
 ```
-(8) Testing the data loaded into **silver.crm_prd_info**
-Testing for duplicates
+(8) Testing the data loaded into **silver.crm_prd_info**<br>
+Testing for duplicates and NULL in the product id
 ```sql
 	SELECT prd_id, COUNT(*)
 	FROM silver.crm_prd_info
@@ -648,7 +649,7 @@ Test that prd_end_dt is not less than prd_start_dt
 - Normalization and Standardization using the CASE statement to replace coded values.
 - Data enrichment to add new values.
 
-##### Clean and Load bronze.crm_sales_details
+##### Clean and Load bronze.crm_sales_details 
 
 (1) Check for unwanted spaces in `sls_ord_num`.
 ```sql
@@ -830,6 +831,33 @@ SELECT
       END AS sls_price
   FROM bronze.crm_sales_details
 ```
+(8) Testing the loaded data in silver.crm_sales_details. Simply copy each checks above and change the schema from bronze to silver <br>
+Testing for invalid date orders. 
+```sql 
+	SELECT *   
+ 	FROM silver.crm_sales_details
+	WHERE sls_order_dt > sls_ship_dt OR sls_order_dt > sls_due_dt
+```
+
+Testing for negative numbers, zeros, and NULLS in columns `sls_sales` = `sls_quantity` * `sls_price`. <br>  
+```sql
+	SELECT DISTINCT
+       sls_sales,
+       sls_quantity,
+       sls_price
+  FROM silver.crm_sales_details
+  WHERE sls_sales != sls_quantity * sls_price OR
+  		sls_sales <= 0 OR sls_quantity <= 0 OR sls_price <= 0 OR
+		sls_sales IS NULL OR sls_quantity IS NULL OR sls_price IS NULL
+```
+
+##### Types of Transformations on bronze.crm_sales_details:
+
+- Handling invalid data (dates that are 0 or have more than 8 digits) to NULL
+- Data type casting INT to VARCHAR and VARCHAR to DATE
+- Handling invalid data and missing data for the sls_sales by deriving column from existing ones
+
+
 
 
 
