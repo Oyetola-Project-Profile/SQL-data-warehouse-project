@@ -929,7 +929,7 @@ Testing for invalid dates
 ```sql
 	SELECT 
 		bdate
-	FROM bronze.erp_cust_az12
+	FROM silver.erp_cust_az12
 	WHERE BDATE < '19200101' OR BDATE > GETDATE()
 ```
 
@@ -937,11 +937,13 @@ Testing for unwanted spaces, missing and invalide Gender
 ```sql
 	SELECT DISTINCT
 		gen
-	FROM  bronze.erp_cust_az12
+	FROM  silver.erp_cust_az12
 ```
 
-
 ##### Types of Transformations on bronze.erp_cust_az12:
+- Handled invalid values in the CID column and invalid dates for BDATE
+- Data normalization by mapping the code to a friendly values and handling missing values
+
 
 
 #### Validate: Data Correctness Check
