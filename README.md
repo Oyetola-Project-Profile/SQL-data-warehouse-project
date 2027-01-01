@@ -980,6 +980,7 @@ To fix the inconsistencies:
 	FROM bronze.erp_loc_a101
 ```
 (3) Inserting data into silver.erp_loc_a101
+```sql
 INSERT INTO silver.erp_loc_a101
 (
 	CID,
@@ -995,7 +996,7 @@ SELECT
 			 ELSE TRIM(cntry)
 		END AS CNTRY
 FROM bronze.erp_loc_a101
-
+```
 (4) Testing the loaded data in silver.erp_loc_a101<br>
 Test for consistency 
 ```sql
