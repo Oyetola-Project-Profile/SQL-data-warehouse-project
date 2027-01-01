@@ -35,7 +35,8 @@ Welcome to this SQL data warehouse repository. This project demonstrates the bui
 		- [Clean and Load bronze.erp_loc_a101](#clean-and-load-bronzeerp_loc_a101)
 		- [Types of Transformations on bronze.erp_loc_a101](#types-of-transformations-on-bronzeerp_loc_a101)
 		- [Clean and Load bronze.erp_px_cat_g1v2](#clean-and-load-bronzeerp_px_cat_g1v2)
-		- [Types of Transformations on bronze.erp_px_cat_g1v2](#types-of-transformations-on-bronzeerp_px_cat_g1v21)
+		- [Types of Transformations on bronze.erp_px_cat_g1v2](#types-of-transformations-on-bronzeerp_px_cat_g1v2)
+		- [Types of Transformations on bronze.erp_px_cat_g1v2](#types-of-transformations-on-bronzeerp_px_cat_g1v2)
   	- [Validate: Data Correctness Check](#validate-data-correctness-check)
 - [Build Gold Layer](#build-gold-layer)
   	- [Analyzing: Explore Business Objects](#analyzing-explore-business-objects)
@@ -1033,7 +1034,7 @@ No result was returned, indicating no unwanted spaces.
  SELECT DISTINCT MAINTENANCE
  FROM bronze.erp_px_cat_g1v2
 ```
-All columns looks good.
+All columns look good.
 
 (3) Inserting clean data into  silver.erp_px_cat_g1v2
 
