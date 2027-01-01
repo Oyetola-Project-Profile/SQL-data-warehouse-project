@@ -1008,10 +1008,50 @@ Test for consistency
 - Handled missing and blank values and unwanted spaces
 
 
+##### Clean and Load bronze.erp_px_cat_g1v2
+(1) Checking for unwanted spaces
+ ```sql
+	 SELECT *
+	 FROM bronze.erp_px_cat_g1v2
+	 WHERE CAT != TRIM(CAT) OR SUBCAT != TRIM(SUBCAT) OR MAINTENANCE != TRIM(MAINTENANCE)
+```
+No result was returned, indicating no unwanted spaces.
+(2) Checking for data standardization or inconsistencies
+```sql
+
+ SELECT DISTINCT CAT
+ FROM bronze.erp_px_cat_g1v2
 
 
+ SELECT DISTINCT SUBCAT
+ FROM bronze.erp_px_cat_g1v2
 
+ SELECT DISTINCT MAINTENANCE
+ FROM bronze.erp_px_cat_g1v2
+```
+All columns looks good.
 
+(3) Inserting clean data into  silver.erp_px_cat_g1v2
+
+```sql
+
+INSERT INTO silver.erp_px_cat_g1v2
+(
+	ID,
+	CAT,
+	SUBCAT,
+	MAINTENANCE
+) 
+SELECT 
+	ID,
+	CAT,
+	SUBCAT,
+	MAINTENANCE
+FROM bronze.erp_px_cat_g1v2
+```
+
+##### Types of Transformations on bronze.erp_px_cat_g1v2:
+- No transformation was done
 
 #### Validate: Data Correctness Check
 
