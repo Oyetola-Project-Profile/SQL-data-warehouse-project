@@ -1005,7 +1005,7 @@ Test for consistency
 ```
 ##### Types of Transformations on bronze.erp_loc_a101:
 - Handled invalid values in the CID column, removing the '-'
-- Handled missing and blank values
+- Handled missing and blank values and unwanted spaces
 
 
 
