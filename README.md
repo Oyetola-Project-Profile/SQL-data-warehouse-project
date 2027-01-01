@@ -904,7 +904,7 @@ Fixing the gender column
 FROM  bronze.erp_cust_az12
 ```
 
-(4) Inserting into the silver.erp_cust_az12<br>
+(4) Inserting data into the silver.erp_cust_az12<br>
 ```sql
 INSERT INTO silver.erp_cust_az12
 (
@@ -944,7 +944,71 @@ Testing for unwanted spaces, missing and invalide Gender
 
 ##### Types of Transformations on bronze.erp_cust_az12:
 - Handled invalid values in the CID column and invalid dates for BDATE
-- Data normalization by mapping the code to a friendly values and handling missing values
+- Data normalization by mapping the code to friendly values and handling missing values
+
+##### Clean and Load bronze.erp_loc_a101
+(1) Checking referential integrity between the cid column and the cst_key column in silver.crm_cust_info table
+```sql
+	SELECT cid 
+	FROM bronze.erp_loc_a101
+	WHERE cid not in (SELECT cst_key from silver.crm_cust_info)
+```
+The result shows there is an hyphen (a minus sign) that should be replace in the cid column
+```sql
+	SELECT cid,
+			REPLACE(cid,'-','') as newcid
+	FROM bronze.erp_loc_a101
+	WHERE REPLACE(cid,'-','') 
+		not in (SELECT cst_key FROM silver.crm_cust_info)
+```
+(2) Checking standardization and consistency 
+```sql
+	SELECT DISTINCT cntry
+	FROM bronze.erp_loc_a101
+```
+To fix the inconsistencies:
+
+```sql
+	SELECT DISTINCT cntry,
+		CASE WHEN TRIM(cntry) = ' ' THEN 'n/a'
+			 WHEN TRIM(cntry)  IS NULL THEN 'n/a'
+			 WHEN TRIM(cntry) = 'DE' THEN 'Germany'
+			 WHEN TRIM(cntry) = 'USA' THEN 'United States'
+			 WHEN TRIM(cntry) = 'US' THEN 'United States'
+			 ELSE TRIM(cntry)
+		END AS cntry
+	FROM bronze.erp_loc_a101
+```
+(3) Inserting data into silver.erp_loc_a101
+INSERT INTO silver.erp_loc_a101
+(
+	CID,
+	CNTRY
+)
+SELECT 
+	REPLACE(cid,'-','') as CID,
+	CASE WHEN TRIM(cntry) = ' ' THEN 'n/a'
+			 WHEN TRIM(cntry)  IS NULL THEN 'n/a'
+			 WHEN TRIM(cntry) = 'DE' THEN 'Germany'
+			 WHEN TRIM(cntry) = 'USA' THEN 'United States'
+			 WHEN TRIM(cntry) = 'US' THEN 'United States'
+			 ELSE TRIM(cntry)
+		END AS CNTRY
+FROM bronze.erp_loc_a101
+
+(4) Testing the loaded data in silver.erp_loc_a101<br>
+Test for consistency 
+```sql
+	SELECT DISTINCT cntry
+	FROM silver.erp_loc_a101
+```
+##### Types of Transformations on bronze.erp_loc_a101:
+- Handled invalid values in the CID column, removing the '-'
+- Handled missing and blank values
+
+
+
+
 
 
 
